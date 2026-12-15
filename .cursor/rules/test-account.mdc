@@ -1,0 +1,22 @@
+---
+description: Test account and local setup notes for testing pages that require login
+alwaysApply: true
+---
+
+# Test account for login-required pages
+
+When a task needs a signed-in user (dashboard `/user/<id>`, `/canvas/edit/<id>`, header avatar, sign out, etc.), use this account:
+
+- Email: `cursor@gape.com`
+- Password: `123456`
+
+Rules:
+
+- Log in through `/authentication/login`. Do not create other accounts or use anyone's real account.
+- Do not change this account's email or password, and do not delete it.
+- Canvases you create while testing belong to this account. Delete them when you are done unless the user wants to keep them.
+
+## Gotchas when testing locally
+
+- In browser automation, wait for the page to hydrate before filling forms. A pre-hydration submit is a plain form post and skips the app's handlers.
+- Behind a corporate HTTP proxy, Next.js middleware (Edge runtime) cannot reach Supabase ("fetch failed"), so every protected page redirects to login even with a valid session. Server actions and server components still work. If you hit this, say so in the doc's `Verification` section instead of changing auth code to work around it.
