@@ -78,7 +78,7 @@ export default function UserPage() {
             toast.error('Error deleting canvas')
             return
         }
-        user && fetchCanvases(user.id)
+        if (user) fetchCanvases(user.id)
         toast.success('Canvas deleted successfully')
     }
 
