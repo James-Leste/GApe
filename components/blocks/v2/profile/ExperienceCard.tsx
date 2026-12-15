@@ -26,7 +26,7 @@ export function WorkBlock_L({
                         alt='💼'
                         onError={(e) => {
                             e.currentTarget.src =
-                                'https://ogbwfcmgzyaldlnrwazo.supabase.co/storage/v1/object/sign/Gape/block_template/office-building.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL29mZmljZS1idWlsZGluZy5wbmciLCJpYXQiOjE3MzM0ODA4MTQsImV4cCI6NDg1NTU0NDgxNH0.2P9SurGcxZvnUvKYd_rlCA30-92EbxuAXXJaRAXs_BA&t=2024-12-06T10%3A26%3A54.675Z'
+                                'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/office-building.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL29mZmljZS1idWlsZGluZy5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjMzLCJleHAiOjQ5NTA5NTEyMzN9.ien91kErUIhbmJpVP0eWXM8ndbd-x9SwZn1NkaSi8t7Nxoh6tQGGSvElwmaw3X-fUPU-y3Cz-oHQmhG49RksSA'
                         }}
                     />
                     <div className='flex flex-col self-stretch my-auto'>
@@ -112,7 +112,7 @@ export function WorkBlock_M({
                         alt='💼'
                         onError={(e) => {
                             e.currentTarget.src =
-                                'https://ogbwfcmgzyaldlnrwazo.supabase.co/storage/v1/object/sign/Gape/block_template/office-building.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL29mZmljZS1idWlsZGluZy5wbmciLCJpYXQiOjE3MzM0ODA4MTQsImV4cCI6NDg1NTU0NDgxNH0.2P9SurGcxZvnUvKYd_rlCA30-92EbxuAXXJaRAXs_BA&t=2024-12-06T10%3A26%3A54.675Z'
+                                'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/office-building.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL29mZmljZS1idWlsZGluZy5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjMzLCJleHAiOjQ5NTA5NTEyMzN9.ien91kErUIhbmJpVP0eWXM8ndbd-x9SwZn1NkaSi8t7Nxoh6tQGGSvElwmaw3X-fUPU-y3Cz-oHQmhG49RksSA'
                         }}
                     />
                     <div className='flex flex-col self-stretch my-auto'>

@@ -25,7 +25,14 @@ export default function RegisterPage() {
 
         if (response.success && response.data) {
             const user: User | null = response.data.user
-            toast(`${response.message} Check your email for verification link!`)
+            if (response.data.session && user) {
+                toast.success(response.message)
+                router.push('/user/' + user.id)
+            } else {
+                toast(
+                    `${response.message} Check your email for verification link!`
+                )
+            }
         } else {
             toast.error(response.message)
         }

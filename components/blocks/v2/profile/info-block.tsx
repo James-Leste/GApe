@@ -30,7 +30,7 @@ export function InfoBlock_L({
                     className='w-28 h-36 rounded object-cover '
                     onError={(e) => {
                         e.currentTarget.src =
-                            'https://ogbwfcmgzyaldlnrwazo.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
+                            'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
                     }}
                 />
                 <div className='flex flex-col'>
@@ -101,7 +101,7 @@ export function InfoBlock_M({
                     alt='Profile'
                     onError={(e) => {
                         e.currentTarget.src =
-                            'https://ogbwfcmgzyaldlnrwazo.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
+                            'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
                     }}
                 />
                 <div className='grow shrink basis-0 self-stretch flex-col  inline-flex'>

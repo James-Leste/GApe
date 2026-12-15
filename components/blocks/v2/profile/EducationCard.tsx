@@ -35,7 +35,7 @@ export function EduBlock_L({
                         alt='🏫'
                         onError={(e) => {
                             e.currentTarget.src =
-                                'https://ogbwfcmgzyaldlnrwazo.supabase.co/storage/v1/object/sign/Gape/block_template/university.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3VuaXZlcnNpdHkucG5nIiwiaWF0IjoxNzMzNDc5NzU3LCJleHAiOjQ4NTU1NDM3NTd9.L8IVingUVIiunJxMWTJ_Dl7OfDtdM8Naoa_3fyqgE14&t=2024-12-06T10%3A09%3A17.317Z'
+                                'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/university.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3VuaXZlcnNpdHkucG5nIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzM1MTIzMywiZXhwIjo0OTUwOTUxMjMzfQ.oKMthzaiyZ2v16HsS57xNej7x-Z2YvTT1ApEWv7-LKFIAeiQuX3lqxE2erAREymktmsbitAxMxdLpUO-6dEYDg'
                         }}
                     />
                     <div className='flex flex-col  gap-1 w-full  '>
@@ -110,7 +110,7 @@ export function EduBlock_M({
                         alt='🏫'
                         onError={(e) => {
                             e.currentTarget.src =
-                                'https://ogbwfcmgzyaldlnrwazo.supabase.co/storage/v1/object/sign/Gape/block_template/university.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3VuaXZlcnNpdHkucG5nIiwiaWF0IjoxNzMzNDc5NzU3LCJleHAiOjQ4NTU1NDM3NTd9.L8IVingUVIiunJxMWTJ_Dl7OfDtdM8Naoa_3fyqgE14&t=2024-12-06T10%3A09%3A17.317Z'
+                                'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/university.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3VuaXZlcnNpdHkucG5nIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzM1MTIzMywiZXhwIjo0OTUwOTUxMjMzfQ.oKMthzaiyZ2v16HsS57xNej7x-Z2YvTT1ApEWv7-LKFIAeiQuX3lqxE2erAREymktmsbitAxMxdLpUO-6dEYDg'
                         }}
                     />
                     <div className='flex flex-col self-stretch w-full px-1 '>

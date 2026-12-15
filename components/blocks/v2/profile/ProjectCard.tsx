@@ -47,7 +47,7 @@ export function ProjectBlock_L({
                                 alt='🧑🏻‍💻'
                                 onError={(e) => {
                                     e.currentTarget.src =
-                                        'https://ogbwfcmgzyaldlnrwazo.supabase.co/storage/v1/object/sign/Gape/block_template/project-management.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3Byb2plY3QtbWFuYWdlbWVudC5wbmciLCJpYXQiOjE3MzM0ODIxNjgsImV4cCI6NDg1NTU0NjE2OH0.0umRVoCaXnKs4twEf8gp8rauh-WeWNqW2gkZulAQ_ps&t=2024-12-06T10%3A49%3A28.429Z'
+                                        'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/project-management.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3Byb2plY3QtbWFuYWdlbWVudC5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjM0LCJleHAiOjQ5NTA5NTEyMzR9.X_x96UwvZK5_xkneF_jsvm_luNu2wtcwfJ-G0z_-qMB_Un7kmaY5GvMKsmj0gWvdaRiKXQg-CPfKkk-of_adGg'
                                 }}
                             />
                             <div className='text-sm  tracking-normal leading-snug text-black'>
@@ -158,7 +158,7 @@ export function ProjectBlock_M({
                                 alt='🧑🏻‍💻'
                                 onError={(e) => {
                                     e.currentTarget.src =
-                                        'https://ogbwfcmgzyaldlnrwazo.supabase.co/storage/v1/object/sign/Gape/block_template/project-management.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3Byb2plY3QtbWFuYWdlbWVudC5wbmciLCJpYXQiOjE3MzM0ODIxNjgsImV4cCI6NDg1NTU0NjE2OH0.0umRVoCaXnKs4twEf8gp8rauh-WeWNqW2gkZulAQ_ps&t=2024-12-06T10%3A49%3A28.429Z'
+                                        'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/project-management.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3Byb2plY3QtbWFuYWdlbWVudC5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjM0LCJleHAiOjQ5NTA5NTEyMzR9.X_x96UwvZK5_xkneF_jsvm_luNu2wtcwfJ-G0z_-qMB_Un7kmaY5GvMKsmj0gWvdaRiKXQg-CPfKkk-of_adGg'
                                 }}
                             />
                             <div className='text-sm  tracking-normal leading-snug text-black'>
