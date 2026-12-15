@@ -1,153 +1,158 @@
 /** @format */
+'use client'
 
-'use client' // Since we're handling form inputs on the client-side
-
-import { useState } from 'react'
-import { emailSignup } from '../actions'
-import { Button } from '@/components/ui/button'
-import { useRouter } from 'next/navigation'
+import { FormEvent, useState } from 'react'
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
-import { User } from '@supabase/supabase-js'
+import { MailCheck } from 'lucide-react'
+
+import { emailSignup } from '../actions'
+import { AuthCard, AuthLink, FormError, SubmitButton } from '../auth-card'
+import { MIN_PASSWORD_LENGTH, safeNextPath, withNext } from '../utils'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { PasswordInput } from '@/components/ui/password-input'
 
 export default function RegisterPage() {
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
-    const [confirmPassword, setConfirmPassword] = useState('')
     const router = useRouter()
-    function toLogin() {
-        router.push('/authentication/login')
-    }
-    async function handleSignup(event: FormData) {
-        const response = await emailSignup(event)
+    const searchParams = useSearchParams()
+    const next = safeNextPath(searchParams.get('next'))
+    const [error, setError] = useState<string | null>(null)
+    const [confirmError, setConfirmError] = useState<string | null>(null)
+    const [pending, setPending] = useState(false)
+    const [sentTo, setSentTo] = useState<string | null>(null)
 
-        // const email = event.get('email') as string
-        // const emailDomain = email.split('@')[1]
-
-        if (response.success && response.data) {
-            const user: User | null = response.data.user
-            if (response.data.session && user) {
-                toast.success(response.message)
-                router.push('/user/' + user.id)
-            } else {
-                toast(
-                    `${response.message} Check your email for verification link!`
-                )
-            }
-        } else {
-            toast.error(response.message)
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault()
+        const formData = new FormData(event.currentTarget)
+        if (formData.get('password') !== formData.get('confirmpassword')) {
+            setConfirmError('Passwords do not match.')
+            return
         }
-        //console.log(`${location.origin}/user/${123}`)
+        setConfirmError(null)
+        setError(null)
+        setPending(true)
+        try {
+            const response = await emailSignup(formData)
+            if (!response.success) {
+                setError(response.message)
+                setPending(false)
+                return
+            }
+            if (response.userId) {
+                toast.success(response.message)
+                router.push(next ?? `/user/${response.userId}`)
+                router.refresh()
+                return
+            }
+            setSentTo(formData.get('email') as string)
+            setPending(false)
+        } catch {
+            setError('Something went wrong. Please try again.')
+            setPending(false)
+        }
     }
-    return (
-        <div className='h-screen grid grid-cols-2 gap-3 items-center justify-center bg-customeBG1 p-4  '>
-            <div className='p-4 w-full flex justify-center'>
-                this is introduce image
-            </div>
-            <div className='items-center justify-center flex'>
-                <div className='flex  w-96'>
-                    <form className='bg-customeBG2 border border-customeBorder p-6 rounded-2xl shadow-md max-w-sm w-full gap-6 '>
-                        <div className='flex flex-row justify-start '>
-                            <Button
-                                className='p-0 text-secondary-foreground'
-                                variant={'link'}
-                                onClick={() => {
-                                    console.log('/')
-                                    router.push('/')
-                                }}
-                            >
-                                Go back
-                            </Button>
-                        </div>
-                        <div className='flex flex-row items-center justify-center'>
-                            <h1 className=' text-2xl mb-6 w-fit px-1'>
-                                Register
-                            </h1>
-                        </div>
-                        <div className='gap-4 flex flex-col mb-6'>
-                            {/* Email Input */}
-                            <div className=''>
-                                <label
-                                    htmlFor='email'
-                                    className='block mb-1.5 text-sm font-medium text-customeText2'
-                                >
-                                    Email
-                                </label>
-                                <input
-                                    type='email'
-                                    id='email'
-                                    name='email'
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    className='w-full p-2 outline-black border border-customeBorder text-sm'
-                                    placeholder='Enter your email'
-                                    required
-                                />
-                            </div>
 
-                            {/* Password Input */}
-                            <div className=''>
-                                <label
-                                    htmlFor='password'
-                                    className='block mb-1.5 text-sm font-medium text-customeText2'
-                                >
-                                    Password
-                                </label>
-                                <input
-                                    type='password'
-                                    id='password'
-                                    name='password'
-                                    value={password}
-                                    onChange={(e) =>
-                                        setPassword(e.target.value)
-                                    }
-                                    className='w-full p-2 outline-black border border-customeBorder text-sm'
-                                    placeholder='Enter your password'
-                                    required
-                                />
-                            </div>
-                            <div className=''>
-                                <label
-                                    htmlFor='confirmpassword'
-                                    className='block mb-1.5 text-sm font-medium text-customeText2'
-                                >
-                                    Password
-                                </label>
-                                <input
-                                    type='password'
-                                    id='confirmpassword'
-                                    name='confirmpassword'
-                                    value={confirmPassword}
-                                    onChange={(e) =>
-                                        setConfirmPassword(e.target.value)
-                                    }
-                                    className='w-full p-2 outline-black border border-customeBorder text-sm'
-                                    placeholder='Enter your password again'
-                                    required
-                                />
-                            </div>
-                        </div>
-
-                        {/* Submit Button */}
-                        <div className='flex justify-between'>
-                            <Button formAction={handleSignup} className=' p-2 '>
-                                Sign up
-                            </Button>
-
-                            <div className='text-sm text-customeText2 flex gap-1 items-center'>
-                                <span>Already have account?</span>
-                                <Button
-                                    onClick={toLogin}
-                                    variant={'link'}
-                                    className=' h-full'
-                                    type='button'
-                                >
-                                    Login
-                                </Button>
-                            </div>
-                        </div>
-                    </form>
+    if (sentTo) {
+        return (
+            <AuthCard title='Check your email'>
+                <div className='flex flex-col items-center gap-4 text-center'>
+                    <MailCheck className='h-10 w-10 text-customeText1' />
+                    <p className='text-sm text-customeText2'>
+                        We sent a confirmation link to{' '}
+                        <span className='font-medium'>{sentTo}</span>. Open
+                        it to activate your account, then log in.
+                    </p>
+                    <Button asChild variant='outline' className='h-10 w-full'>
+                        <Link href={withNext('/authentication/login', next)}>
+                            Go to login
+                        </Link>
+                    </Button>
                 </div>
-            </div>
-        </div>
+            </AuthCard>
+        )
+    }
+
+    return (
+        <AuthCard
+            title='Create your account'
+            description='Sign up to start building and sharing your one-page CV.'
+            footer={
+                <>
+                    Already have an account?{' '}
+                    <AuthLink href={withNext('/authentication/login', next)}>
+                        Log in
+                    </AuthLink>
+                </>
+            }
+        >
+            <form method='post' onSubmit={handleSubmit}>
+                <fieldset disabled={pending} className='flex flex-col gap-4'>
+                    <div className='flex flex-col gap-1.5'>
+                        <Label htmlFor='email'>Email</Label>
+                        <Input
+                            id='email'
+                            name='email'
+                            type='email'
+                            autoComplete='email'
+                            placeholder='you@example.com'
+                            autoFocus
+                            required
+                        />
+                    </div>
+                    <div className='flex flex-col gap-1.5'>
+                        <Label htmlFor='password'>Password</Label>
+                        <PasswordInput
+                            id='password'
+                            name='password'
+                            autoComplete='new-password'
+                            minLength={MIN_PASSWORD_LENGTH}
+                            aria-describedby='password-hint'
+                            required
+                        />
+                        <p
+                            id='password-hint'
+                            className='text-xs text-muted-foreground'
+                        >
+                            At least {MIN_PASSWORD_LENGTH} characters.
+                        </p>
+                    </div>
+                    <div className='flex flex-col gap-1.5'>
+                        <Label htmlFor='confirmpassword'>
+                            Confirm password
+                        </Label>
+                        <PasswordInput
+                            id='confirmpassword'
+                            name='confirmpassword'
+                            autoComplete='new-password'
+                            aria-invalid={confirmError ? true : undefined}
+                            aria-describedby={
+                                confirmError ? 'confirm-error' : undefined
+                            }
+                            onChange={() => setConfirmError(null)}
+                            required
+                        />
+                        {confirmError && (
+                            <p
+                                id='confirm-error'
+                                role='alert'
+                                className='text-xs text-destructive'
+                            >
+                                {confirmError}
+                            </p>
+                        )}
+                    </div>
+                    <FormError message={error} />
+                    <SubmitButton
+                        pending={pending}
+                        pendingLabel='Creating account…'
+                    >
+                        Sign up
+                    </SubmitButton>
+                </fieldset>
+            </form>
+        </AuthCard>
     )
 }

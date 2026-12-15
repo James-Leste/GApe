@@ -5,27 +5,39 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
+import { MIN_PASSWORD_LENGTH } from './utils'
 
-export async function emailLogin(formData: FormData) {
-    const supabase = createClient()
+type UserResult =
+    | { success: true; message: string; userId: string }
+    | { success: false; message: string }
 
-    // type-casting here for convenience
-    // in practice, you should validate your inputs
-    const data = {
-        email: formData.get('email') as string,
-        password: formData.get('password') as string,
+type SignupResult =
+    | { success: true; message: string; userId: string | null }
+    | { success: false; message: string }
+
+function friendlyAuthError(message: string) {
+    switch (message) {
+        case 'Invalid login credentials':
+            return 'Incorrect email or password.'
+        case 'Email not confirmed':
+            return 'Please confirm your email first. Check your inbox for the confirmation link.'
+        default:
+            return message
     }
-
-    const { error } = await supabase.auth.signInWithPassword(data)
-
-    if (error) {
-        return { success: false, message: error.message }
-    }
-
-    return { success: true, message: 'User has successfully logged in.' }
 }
 
-export async function emailSignup(formData: FormData) {
+function checkNewPassword(formData: FormData) {
+    const password = formData.get('password') as string
+    if (password.length < MIN_PASSWORD_LENGTH) {
+        return `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`
+    }
+    if (password !== formData.get('confirmpassword')) {
+        return 'Passwords do not match.'
+    }
+    return null
+}
+
+export async function emailLogin(formData: FormData): Promise<UserResult> {
     const supabase = createClient()
 
     // type-casting here for convenience
@@ -35,16 +47,38 @@ export async function emailSignup(formData: FormData) {
         password: formData.get('password') as string,
     }
 
+    const { data, error } = await supabase.auth.signInWithPassword(credentials)
+
+    if (error) {
+        return { success: false, message: friendlyAuthError(error.message) }
+    }
+
+    return { success: true, message: 'Logged in.', userId: data.user.id }
+}
+
+export async function emailSignup(formData: FormData): Promise<SignupResult> {
+    const passwordError = checkNewPassword(formData)
+    if (passwordError) {
+        return { success: false, message: passwordError }
+    }
+
+    const supabase = createClient()
+
+    const credentials = {
+        email: formData.get('email') as string,
+        password: formData.get('password') as string,
+    }
+
     const { data, error } = await supabase.auth.signUp(credentials)
 
     if (error) {
-        return { success: false, message: error.message, data: null }
+        return { success: false, message: friendlyAuthError(error.message) }
     }
 
     return {
         success: true,
-        message: 'User has successfully signed up.',
-        data: data,
+        message: 'Account created.',
+        userId: data.session && data.user ? data.user.id : null,
     }
 }
 
