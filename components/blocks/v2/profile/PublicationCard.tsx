@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { PublicationCardProps } from './types'
+import { FillText } from './fill-text'
 
 export function PublicationBlock_L({
     onClick,
@@ -14,43 +15,38 @@ export function PublicationBlock_L({
     return (
         <div
             onClick={onClick}
-            className='flex flex-col  py-2 pr-2 pl-3  w-96 h-[236px] bg-white border-slate-300 border rounded-lg hover:border-2 hover:shadow-md hover:border-customeBorder'
+            className='flex flex-col  py-2 pr-2 pl-3  w-96 h-[236px] overflow-hidden bg-white border-slate-300 border rounded-lg hover:border-2 hover:shadow-md hover:border-customeBorder'
         >
-            <div className='flex gap-3.5 items-center w-full'>
-                <div className='flex gap-2 items-center self-stretch my-auto text-xs font-medium leading-loose whitespace-nowrap'>
-                    <div className='gap-2.5 leading-4 self-stretch px-1 my-auto rounded-lg border border-solid border-neutral-300 text-neutral-800'>
+            <div className='flex shrink-0 gap-3.5 items-center w-full'>
+                <div className='flex w-full gap-2 items-center text-xs font-medium leading-loose whitespace-nowrap'>
+                    <div className='max-w-[70%] shrink-0 truncate leading-4 px-1 rounded-lg border border-solid border-neutral-300 text-neutral-800'>
                         {type}
                     </div>
-                    <div className='self-stretch my-auto text-neutral-500'>
+                    <div className='min-w-0 truncate text-neutral-500'>
                         {year}
                     </div>
                 </div>
             </div>
-            <div className='flex flex-col mt-1 w-full'>
-                <div className='text-sm font-bold leading-5 text-neutral-800'>
+            <div className='flex shrink-0 flex-col mt-1 w-full'>
+                <div className='line-clamp-2 break-words text-sm font-bold leading-5 text-neutral-800'>
                     {title}
                 </div>
-                <div className='self-stretch w-full text-xs font-medium leading-loose text-neutral-500'>
+                <div className='truncate w-full text-xs font-medium leading-loose text-neutral-500'>
                     {authors}
                 </div>
             </div>
-            <div
-                style={{
-                    display: '-webkit-box',
-                    WebkitLineClamp: 5,
-                    WebkitBoxOrient: 'vertical',
-                    textOverflow: 'ellipsis',
-                }}
-                className=' h-full overflow-hidden py-1 w-full text-sm leading-tight font-medium  border-t border-b border-solid border-b-gray-300 border-t-gray-300 text-neutral-600'
+            <FillText
+                className='py-1 border-t border-b border-solid border-b-gray-300 border-t-gray-300'
+                textClassName='text-sm leading-tight font-medium text-neutral-600'
             >
                 {description}
-            </div>
-            <div className='flex gap-7 items-center mt-1 w-full text-xs font-medium leading-loose text-neutral-500'>
-                <div className='flex gap-1.5 items-center self-stretch my-auto min-w-[240px]'>
-                    <div className='flex flex-col items-start self-stretch my-auto min-w-[240px]'>
-                        <div className='flex gap-1 items-center'>
+            </FillText>
+            <div className='flex shrink-0 items-center mt-1 w-full text-xs font-medium leading-loose text-neutral-500'>
+                <div className='flex min-w-0 items-center'>
+                    <div className='flex min-w-0 flex-col items-start'>
+                        <div className='flex min-w-0 max-w-full gap-1 items-center'>
                             <svg
-                                className='object-contain shrink-0 self-stretch my-auto w-4 aspect-square'
+                                className='object-contain shrink-0 w-4 aspect-square'
                                 width='16'
                                 height='16'
                                 viewBox='0 0 48 48'
@@ -100,9 +96,7 @@ export function PublicationBlock_L({
                                     strokeLinejoin='round'
                                 />
                             </svg>
-                            <div className='self-stretch my-auto'>
-                                {journal}
-                            </div>
+                            <div className='truncate'>{journal}</div>
                         </div>
                     </div>
                 </div>
@@ -121,33 +115,33 @@ export function PublicationBlock_M({
     return (
         <div
             onClick={onClick}
-            className='flex  flex-col  border-slate-300 border py-2 pr-2 pl-3 w-96 h-[140px] bg-white rounded-lg hover:border-2 hover:shadow-md hover:border-customeBorder'
+            className='flex  flex-col  border-slate-300 border py-2 pr-2 pl-3 w-96 h-[140px] overflow-hidden bg-white rounded-lg hover:border-2 hover:shadow-md hover:border-customeBorder'
         >
-            <div className='flex gap-3.5 items-center w-full'>
-                <div className='flex gap-2 items-center self-stretch my-auto text-xs font-medium leading-loose whitespace-nowrap'>
-                    <div className='gap-2.5 leading-4 self-stretch px-1 my-auto rounded-lg border border-solid border-neutral-300 text-neutral-800'>
+            <div className='flex shrink-0 gap-3.5 items-center w-full'>
+                <div className='flex w-full gap-2 items-center text-xs font-medium leading-loose whitespace-nowrap'>
+                    <div className='max-w-[70%] shrink-0 truncate leading-4 px-1 rounded-lg border border-solid border-neutral-300 text-neutral-800'>
                         {type}
                     </div>
-                    <div className='self-stretch my-auto text-neutral-500'>
+                    <div className='min-w-0 truncate text-neutral-500'>
                         {year}
                     </div>
                 </div>
             </div>
-            <div className='flex flex-col mt-1 w-full h-full'>
-                <div className='text-sm font-bold leading-5 text-neutral-800'>
+            <div className='flex min-h-0 flex-1 flex-col mt-1 w-full overflow-hidden'>
+                <div className='line-clamp-2 break-words text-sm font-bold leading-5 text-neutral-800'>
                     {title}
                 </div>
-                <div className='self-stretch w-full text-xs font-medium leading-loose text-neutral-500'>
+                <div className='truncate w-full text-xs font-medium leading-loose text-neutral-500'>
                     {authors}
                 </div>
             </div>
 
-            <div className='flex gap-7 items-center mt-1 w-full text-xs font-medium leading-loose text-neutral-500 border-t'>
-                <div className='flex gap-1.5 items-center self-stretch my-auto min-w-[240px]'>
-                    <div className='flex flex-col items-start self-stretch my-auto min-w-[240px]'>
-                        <div className='flex gap-1 items-center'>
+            <div className='flex shrink-0 items-center mt-1 w-full text-xs font-medium leading-loose text-neutral-500 border-t'>
+                <div className='flex min-w-0 items-center'>
+                    <div className='flex min-w-0 flex-col items-start'>
+                        <div className='flex min-w-0 max-w-full gap-1 items-center'>
                             <svg
-                                className='object-contain shrink-0 self-stretch my-auto w-4 aspect-square'
+                                className='object-contain shrink-0 w-4 aspect-square'
                                 width='16'
                                 height='16'
                                 viewBox='0 0 48 48'
@@ -198,9 +192,7 @@ export function PublicationBlock_M({
                                 />
                             </svg>
 
-                            <div className='self-stretch my-auto'>
-                                {journal}
-                            </div>
+                            <div className='truncate'>{journal}</div>
                         </div>
                     </div>
                 </div>

@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { ExperienceCardProps } from './types'
+import { FillText } from './fill-text'
 
 export function WorkBlock_L({
     onClick,
@@ -15,47 +16,50 @@ export function WorkBlock_L({
     return (
         <div
             onClick={onClick}
-            className='flex w-96 h-[236px] flex-col justify-between p-2  bg-white rounded-lg border border-solid border-slate-300 min-h-[236px] hover:border-2 hover:shadow-md hover:border-customeBorder'
+            className='flex w-96 h-[236px] flex-col p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-2 hover:shadow-md hover:border-customeBorder'
         >
-            <div className='flex gap-2 justify-between items-center w-full'>
-                <div className='flex gap-2 items-center self-stretch my-auto min-w-[240px]'>
+            <div className='flex shrink-0 gap-2 justify-between items-center w-full'>
+                <div className='flex min-w-0 flex-1 gap-2 items-center'>
                     <img
                         loading='lazy'
                         src={logoUrl}
-                        className='object-contain shrink-0 self-stretch my-auto aspect-square w-[38px]'
+                        className='object-contain shrink-0 aspect-square w-[38px]'
                         alt={`${company} logo`}
                         onError={(e) => {
                             e.currentTarget.src =
                                 'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/office-building.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL29mZmljZS1idWlsZGluZy5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjMzLCJleHAiOjQ5NTA5NTEyMzN9.ien91kErUIhbmJpVP0eWXM8ndbd-x9SwZn1NkaSi8t7Nxoh6tQGGSvElwmaw3X-fUPU-y3Cz-oHQmhG49RksSA'
                         }}
                     />
-                    <div className='flex flex-col self-stretch my-auto'>
-                        <div className='text-xl font-semibold tracking-normal leading-snug text-black'>
+                    <div className='flex min-w-0 flex-col'>
+                        <div className='truncate text-xl font-semibold tracking-normal leading-snug text-black'>
                             {company}
                         </div>
-                        <div className='flex gap-1.5 items-center text-sm font-medium leading-none text-neutral-700'>
-                            <div className='self-stretch my-auto'>{title}</div>
+                        <div className='truncate text-sm font-medium leading-5 text-neutral-700'>
+                            {title}
                         </div>
                     </div>
                 </div>
                 {type && (
-                    <div className='self-stretch my-auto text-base leading-7 text-black'>
+                    <div className='max-w-[35%] shrink-0 truncate text-base leading-7 text-black'>
                         {type}
                     </div>
                 )}
             </div>
-            <div className='flex-1 shrink gap-2.5 self-stretch py-1 mt-1.5 w-full text-sm leading-6 text-black border-t border-b border-solid border-b-gray-300 border-t-gray-300'>
+            <FillText
+                className='py-1 mt-1.5 border-t border-b border-solid border-b-gray-300 border-t-gray-300'
+                textClassName='text-sm leading-6 text-black'
+            >
                 {description}
-            </div>
-            <div className='flex gap-10 justify-between items-center mt-1.5 w-full text-sm font-medium leading-none'>
-                <div className='flex gap-1 items-center self-stretch my-auto text-black'>
+            </FillText>
+            <div className='flex shrink-0 gap-2 justify-between items-center mt-1.5 w-full text-sm font-medium leading-5'>
+                <div className='flex min-w-0 gap-1 items-center text-black'>
                     <svg
                         width='16'
                         height='16'
                         viewBox='0 0 48 48'
                         fill='none'
                         xmlns='http://www.w3.org/2000/svg'
-                        className='object-contain shrink-0 self-stretch my-auto w-4 aspect-square'
+                        className='object-contain shrink-0 w-4 aspect-square'
                     >
                         <path
                             d='M9.85786 32.7574C6.23858 33.8432 4 35.3432 4 37C4 40.3137 12.9543 43 24 43C35.0457 43 44 40.3137 44 37C44 35.3432 41.7614 33.8432 38.1421 32.7574'
@@ -79,9 +83,9 @@ export function WorkBlock_L({
                             strokeLinejoin='round'
                         />
                     </svg>
-                    <div className='self-stretch my-auto'>{location}</div>
+                    <div className='truncate'>{location}</div>
                 </div>
-                <div className='self-stretch my-auto text-gray-700'>
+                <div className='max-w-[70%] shrink-0 truncate text-gray-700'>
                     {dateRange}
                 </div>
             </div>
@@ -101,55 +105,50 @@ export function WorkBlock_M({
     return (
         <div
             onClick={onClick}
-            className='flex  flex-col  w-96 h-[140px] gap-1 p-2  bg-white rounded-lg border border-solid border-slate-300 hover:border-2 hover:shadow-md hover:border-customeBorder'
+            className='flex  flex-col  w-96 h-[140px] gap-1 p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-2 hover:shadow-md hover:border-customeBorder'
         >
-            <div className='flex gap-1 justify-between items-center w-full'>
-                <div className='flex gap-2 items-center self-stretch my-auto '>
+            <div className='flex shrink-0 gap-1 justify-between items-center w-full'>
+                <div className='flex min-w-0 flex-1 gap-2 items-center'>
                     <img
                         loading='lazy'
                         src={logoUrl}
-                        className='object-contain shrink-0 self-stretch my-auto aspect-square w-[38px] h-[38px]'
+                        className='object-contain shrink-0 aspect-square w-[38px] h-[38px]'
                         alt={`${company} logo`}
                         onError={(e) => {
                             e.currentTarget.src =
                                 'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/office-building.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL29mZmljZS1idWlsZGluZy5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjMzLCJleHAiOjQ5NTA5NTEyMzN9.ien91kErUIhbmJpVP0eWXM8ndbd-x9SwZn1NkaSi8t7Nxoh6tQGGSvElwmaw3X-fUPU-y3Cz-oHQmhG49RksSA'
                         }}
                     />
-                    <div className='flex flex-col self-stretch my-auto'>
-                        <div className='text-lg font-semibold tracking-normal leading-snug text-black'>
+                    <div className='flex min-w-0 flex-col'>
+                        <div className='truncate text-lg font-semibold tracking-normal leading-snug text-black'>
                             {company}
                         </div>
-                        <div className='flex gap-1.5 items-center text-sm font-medium leading-none text-neutral-700'>
-                            <div className='self-stretch my-auto'>{title}</div>
+                        <div className='truncate text-sm font-medium leading-5 text-neutral-700'>
+                            {title}
                         </div>
                     </div>
                 </div>
                 {type && (
-                    <div className='self-stretch my-auto text-base leading-7 text-black'>
+                    <div className='max-w-[35%] shrink-0 truncate text-base leading-7 text-black'>
                         {type}
                     </div>
                 )}
             </div>
-            <div
-                style={{
-                    display: '-webkit-box',
-                    WebkitLineClamp: 3,
-                    WebkitBoxOrient: 'vertical',
-                    textOverflow: 'ellipsis',
-                }}
-                className='h-full  overflow-hidden shrink  self-stretch py-1 w-full text-sm font-medium leading-4 border-t border-b border-solid border-b-gray-300 border-t-gray-300 text-neutral-600'
+            <FillText
+                className='py-1 border-t border-b border-solid border-b-gray-300 border-t-gray-300'
+                textClassName='text-sm font-medium leading-4 text-neutral-600'
             >
                 {description}
-            </div>
-            <div className='flex  justify-between items-center  w-full text-sm font-medium leading-none'>
-                <div className='flex gap-1 items-center self-stretch my-auto text-black'>
+            </FillText>
+            <div className='flex shrink-0 gap-2 justify-between items-center w-full text-sm font-medium leading-5'>
+                <div className='flex min-w-0 gap-1 items-center text-black'>
                     <svg
                         width='16'
                         height='16'
                         viewBox='0 0 48 48'
                         fill='none'
                         xmlns='http://www.w3.org/2000/svg'
-                        className='object-contain shrink-0 self-stretch my-auto w-4 aspect-square'
+                        className='object-contain shrink-0 w-4 aspect-square'
                     >
                         <path
                             d='M9.85786 32.7574C6.23858 33.8432 4 35.3432 4 37C4 40.3137 12.9543 43 24 43C35.0457 43 44 40.3137 44 37C44 35.3432 41.7614 33.8432 38.1421 32.7574'
@@ -173,9 +172,9 @@ export function WorkBlock_M({
                             strokeLinejoin='round'
                         />
                     </svg>
-                    <div className='self-stretch my-auto'>{location}</div>
+                    <div className='truncate'>{location}</div>
                 </div>
-                <div className='self-stretch my-auto text-gray-700'>
+                <div className='max-w-[70%] shrink-0 truncate text-gray-700'>
                     {dateRange}
                 </div>
             </div>

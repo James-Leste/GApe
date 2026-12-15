@@ -1,6 +1,25 @@
 /** @format */
-import { Globe, Twitter, Github, Phone, Mail, Trash2, Edit } from 'lucide-react'
+import { Globe, Twitter, Github, Phone, Mail } from 'lucide-react'
 import { ProfileCardProps } from './types'
+import { FillText } from './fill-text'
+
+const fallbackPhoto =
+    'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
+
+function Contact({
+    icon: Icon,
+    value,
+}: {
+    icon: typeof Phone
+    value: string
+}) {
+    return (
+        <div className='flex min-w-0 items-center gap-1'>
+            <Icon className='w-4 shrink-0' />
+            <span className='truncate'>{value}</span>
+        </div>
+    )
+}
 
 export function InfoBlock_L({
     onClick,
@@ -11,8 +30,8 @@ export function InfoBlock_L({
 }) {
     function Tag({ name }: { name: string }) {
         return (
-            <div className='h-[22px] px-0.5 py-1 bg-green-300 rounded-sm border border-black justify-center items-center gap-2.5 inline-flex'>
-                <div className="text-black text-sm font-medium leading-[14px]">
+            <div className='mr-2 h-[22px] px-0.5 py-1 bg-green-300 rounded-sm border border-black justify-center items-center gap-2.5 inline-flex align-middle'>
+                <div className='text-black text-sm font-medium leading-[14px]'>
                     {name}
                 </div>
             </div>
@@ -22,62 +41,41 @@ export function InfoBlock_L({
     return (
         <div
             onClick={onClick}
-            className='relative group w-96 h-[236px] p-2 bg-white rounded-lg border border-slate-300 flex-col justify-start items-start gap-2 inline-flex hover:border-2 hover:shadow-md hover:border-customeBorder cursor-pointer'
+            className='relative group w-96 h-[236px] p-2 bg-white rounded-lg border border-slate-300 flex flex-col gap-2 overflow-hidden hover:border-2 hover:shadow-md hover:border-customeBorder cursor-pointer'
         >
-            <div className='flex flex-row gap-2 pb-2 border-b'>
+            <div className='flex w-full shrink-0 flex-row gap-2 pb-2 border-b'>
                 <img
                     src={blockData.image}
                     alt={`Photo of ${blockData.name}`}
-                    className='w-28 h-36 rounded object-cover '
+                    className='w-28 h-36 shrink-0 rounded object-cover'
                     onError={(e) => {
-                        e.currentTarget.src =
-                            'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
+                        e.currentTarget.src = fallbackPhoto
                     }}
                 />
-                <div className='flex flex-col'>
-                    <div className='text-xl font-semibold flex  items-center gap-1 '>
-                        {blockData.name}
-                        <a className='text-sm' href={blockData.url}>
+                <div className='flex h-36 min-w-0 flex-1 flex-col gap-1'>
+                    <div className='text-xl font-semibold flex min-w-0 items-center gap-1'>
+                        <span className='truncate'>{blockData.name}</span>
+                        <a className='shrink-0 text-sm' href={blockData.url}>
                             <Globe className='w-4' />
                         </a>
                     </div>
-                    <div className='flex flex-col justify-between h-full'>
-                        <p
-                            className='text-sm overflow-hidden'
-                            style={{
-                                display: '-webkit-box',
-                                WebkitLineClamp: 6,
-                                WebkitBoxOrient: 'vertical',
-                                textOverflow: 'ellipsis',
-                            }}
-                        >
-                            {blockData.description}
-                        </p>
-                        <div className='flex gap-2'>
-                            {blockData.tags?.map((tag) => (
+                    <FillText textClassName='text-sm'>
+                        {blockData.description}
+                    </FillText>
+                    {blockData.tags?.length ? (
+                        <div className='shrink-0 truncate'>
+                            {blockData.tags.map((tag) => (
                                 <Tag name={tag} key={tag}></Tag>
                             ))}
                         </div>
-                    </div>
+                    ) : null}
                 </div>
             </div>
-            <div className='grid grid-cols-2 gap-1 text-[12px] w-full px-2'>
-                <div className='flex flex-row items-center gap-1'>
-                    <Phone className='w-4'></Phone>
-                    {blockData.phone}
-                </div>
-                <div className='flex flex-row items-center gap-1'>
-                    <Mail className='w-4'></Mail>
-                    {blockData.email}
-                </div>
-                <div className='flex flex-row items-center gap-1'>
-                    <Github className='w-4'></Github>
-                    {blockData.github}
-                </div>
-                <div className='flex flex-row items-center gap-1'>
-                    <Twitter className='w-4'></Twitter>
-                    {blockData.x}
-                </div>
+            <div className='grid grid-cols-2 gap-x-2 gap-y-1 text-[12px] w-full px-2'>
+                <Contact icon={Phone} value={blockData.phone} />
+                <Contact icon={Mail} value={blockData.email} />
+                <Contact icon={Github} value={blockData.github} />
+                <Contact icon={Twitter} value={blockData.x} />
             </div>
         </div>
     )
@@ -93,44 +91,30 @@ export function InfoBlock_M({
     return (
         <div
             onClick={onClick}
-            className='relative group w-96 h-[140px] p-2 bg-white rounded-lg border border-slate-300 flex-col justify-start items-start gap-2 inline-flex hover:border-2 hover:shadow-md hover:border-customeBorder cursor-pointer'
+            className='relative group w-96 h-[140px] p-2 bg-white rounded-lg border border-slate-300 flex flex-col overflow-hidden hover:border-2 hover:shadow-md hover:border-customeBorder cursor-pointer'
         >
-            <div className='self-stretch justify-start items-start gap-2 inline-flex'>
+            <div className='flex min-h-0 w-full flex-1 gap-2'>
                 <img
-                    className='w-24 h-32 rounded-xl  object-cover'
+                    className='h-full w-24 shrink-0 rounded-xl object-cover'
                     src={blockData.image}
                     alt={`Photo of ${blockData.name}`}
                     onError={(e) => {
-                        e.currentTarget.src =
-                            'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
+                        e.currentTarget.src = fallbackPhoto
                     }}
                 />
-                <div className='grow shrink basis-0 self-stretch flex-col  inline-flex'>
-                    <div className='text-black text-xl font-semibold flex gap-1 items-center'>
-                        {blockData.name} <a className='text-sm' href={blockData.url}>
+                <div className='flex min-w-0 flex-1 flex-col'>
+                    <div className='text-black text-xl font-semibold flex min-w-0 gap-1 items-center'>
+                        <span className='truncate'>{blockData.name}</span>
+                        <a className='shrink-0 text-sm' href={blockData.url}>
                             <Globe className='w-4' />
                         </a>
                     </div>
-                    <div
-                        className='text-sm overflow-hidden self-stretch h-full'
-                        style={{
-                            display: '-webkit-box',
-                            WebkitLineClamp: 3,
-                            WebkitBoxOrient: 'vertical',
-                            textOverflow: 'ellipsis',
-                        }}
-                    >
+                    <FillText textClassName='text-sm'>
                         {blockData.description}
-                    </div>
-                    <div className='self-stretch justify-between items-start inline-flex'>
-                        <div className="text-neutral-700 text-xs font-normal flex items-center gap-1">
-                            <Phone className='w-4'></Phone>
-                            {blockData.phone}
-                        </div>
-
-                        <div className="text-neutral-700 text-xs font-normal flex items-center gap-1">
-                            <Mail className='w-4'></Mail> {blockData.email}
-                        </div>
+                    </FillText>
+                    <div className='flex shrink-0 justify-between gap-2 text-neutral-700 text-xs font-normal'>
+                        <Contact icon={Phone} value={blockData.phone} />
+                        <Contact icon={Mail} value={blockData.email} />
                     </div>
                 </div>
             </div>
