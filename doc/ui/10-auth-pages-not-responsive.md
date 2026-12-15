@@ -7,7 +7,7 @@
 | Area | Authentication |
 | Owner | — |
 | Depends on | — |
-| Related | [63](63-editor-and-blocks-not-responsive.md), [64](64-full-height-sections-overflow-header.md) |
+| Related | [63](63-editor-and-blocks-not-responsive.md), [64](64-full-height-sections-overflow-header.md), [71](71-auth-pages-scroll-outside-header.md) |
 | Files | `app/authentication/layout.tsx` |
 | Updated | 2026-12-15 |
 

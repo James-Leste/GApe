@@ -7,7 +7,7 @@
 | Area | Visual system / Landing page |
 | Owner | — |
 | Depends on | — |
-| Related | [10](10-auth-pages-not-responsive.md), [57](57-landing-empty-about-section.md) |
+| Related | [10](10-auth-pages-not-responsive.md), [57](57-landing-empty-about-section.md), [70](70-editor-page-scrolls-as-a-whole.md), [71](71-auth-pages-scroll-outside-header.md) |
 | Files | `app/page.tsx` |
 | Updated | 2026-12-15 |
 
