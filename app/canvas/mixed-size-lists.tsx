@@ -819,7 +819,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     }
 
     return (
-        <div className='flex  bg-customeBG1 p-4 justify-center'>
+        <div className='flex  bg-customeBG1 p-4 justify-center print:bg-white print:p-0'>
             <Sheet
                 modal={true}
                 defaultOpen={false}
@@ -938,7 +938,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
             </Sheet>
 
             <div className='flex  gap-2 '>
-                <div className='bg-white min-w-[48rem] min-h-[100%] p-2  border-2 border-customeBorder rounded-md print:w-ful print:p-0 print:scale-95'>
+                <div className='bg-white min-w-[48rem] min-h-[100%] p-2  border-2 border-customeBorder rounded-md print:w-full print:min-w-0 print:rounded-none print:border-0 print:p-0'>
                     <DragDropContext onDragEnd={onDragEnd}>
                         {Object.keys(columns).length != 0 ? (
                             <Parent className=''>

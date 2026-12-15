@@ -44,7 +44,7 @@ export function ProjectBlock_L({
                                 loading='lazy'
                                 src={image}
                                 className='object-contain shrink-0 self-stretch   aspect-square w-[14px]'
-                                alt='🧑🏻‍💻'
+                                alt={`${company} logo`}
                                 onError={(e) => {
                                     e.currentTarget.src =
                                         'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/project-management.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3Byb2plY3QtbWFuYWdlbWVudC5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjM0LCJleHAiOjQ5NTA5NTEyMzR9.X_x96UwvZK5_xkneF_jsvm_luNu2wtcwfJ-G0z_-qMB_Un7kmaY5GvMKsmj0gWvdaRiKXQg-CPfKkk-of_adGg'
@@ -155,7 +155,7 @@ export function ProjectBlock_M({
                                 loading='lazy'
                                 src={image}
                                 className='object-contain shrink-0 self-stretch   aspect-square w-[14px]'
-                                alt='🧑🏻‍💻'
+                                alt={`${company} logo`}
                                 onError={(e) => {
                                     e.currentTarget.src =
                                         'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/project-management.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3Byb2plY3QtbWFuYWdlbWVudC5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjM0LCJleHAiOjQ5NTA5NTEyMzR9.X_x96UwvZK5_xkneF_jsvm_luNu2wtcwfJ-G0z_-qMB_Un7kmaY5GvMKsmj0gWvdaRiKXQg-CPfKkk-of_adGg'

@@ -12,7 +12,7 @@ export function InfoBlock_L({
     function Tag({ name }: { name: string }) {
         return (
             <div className='h-[22px] px-0.5 py-1 bg-green-300 rounded-sm border border-black justify-center items-center gap-2.5 inline-flex'>
-                <div className="text-black text-sm font-medium font-['Inter'] leading-[14px]">
+                <div className="text-black text-sm font-medium leading-[14px]">
                     {name}
                 </div>
             </div>
@@ -27,6 +27,7 @@ export function InfoBlock_L({
             <div className='flex flex-row gap-2 pb-2 border-b'>
                 <img
                     src={blockData.image}
+                    alt={`Photo of ${blockData.name}`}
                     className='w-28 h-36 rounded object-cover '
                     onError={(e) => {
                         e.currentTarget.src =
@@ -98,7 +99,7 @@ export function InfoBlock_M({
                 <img
                     className='w-24 h-32 rounded-xl  object-cover'
                     src={blockData.image}
-                    alt='Profile'
+                    alt={`Photo of ${blockData.name}`}
                     onError={(e) => {
                         e.currentTarget.src =
                             'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
@@ -122,12 +123,12 @@ export function InfoBlock_M({
                         {blockData.description}
                     </div>
                     <div className='self-stretch justify-between items-start inline-flex'>
-                        <div className="text-neutral-700 text-xs font-normal font-['Inter'] flex items-center gap-1">
+                        <div className="text-neutral-700 text-xs font-normal flex items-center gap-1">
                             <Phone className='w-4'></Phone>
                             {blockData.phone}
                         </div>
 
-                        <div className="text-neutral-700 text-xs font-normal font-['Inter'] flex items-center gap-1">
+                        <div className="text-neutral-700 text-xs font-normal flex items-center gap-1">
                             <Mail className='w-4'></Mail> {blockData.email}
                         </div>
                     </div>

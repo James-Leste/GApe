@@ -3,7 +3,6 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
 import { MIN_PASSWORD_LENGTH } from './utils'
 
@@ -82,16 +81,20 @@ export async function emailSignup(formData: FormData): Promise<SignupResult> {
     }
 }
 
-export async function signout() {
+export async function signout(): Promise<
+    { success: true } | { success: false; message: string }
+> {
     const supabase = createClient()
 
     const { error } = await supabase.auth.signOut()
 
     if (error) {
-        console.log(error)
-        redirect('/authentication/error')
+        return {
+            success: false,
+            message: 'Could not sign you out. Please try again.',
+        }
     }
 
     revalidatePath('/', 'layout')
-    redirect('/')
+    return { success: true }
 }

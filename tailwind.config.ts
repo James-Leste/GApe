@@ -1,6 +1,7 @@
 /** @format */
 
 import type { Config } from 'tailwindcss'
+import defaultTheme from 'tailwindcss/defaultTheme'
 
 const config: Config = {
     darkMode: ['class'],
@@ -11,6 +12,10 @@ const config: Config = {
     ],
     theme: {
         extend: {
+            fontFamily: {
+                sans: ['var(--font-geist-sans)', ...defaultTheme.fontFamily.sans],
+                mono: ['var(--font-geist-mono)', ...defaultTheme.fontFamily.mono],
+            },
             colors: {
                 customeWhite: '#F5F7F8',
                 customeGreen: '#128149',

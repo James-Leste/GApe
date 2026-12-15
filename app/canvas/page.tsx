@@ -1,9 +1,13 @@
 /** @format */
-import App from './mixed-size-lists'
-import React from 'react'
+import { redirect } from 'next/navigation'
 
-const CanvasPage: React.FC = () => {
-    return <div className='h-full'>{/* <App></App> */}</div>
+import { createClient } from '@/utils/supabase/server'
+
+export default async function CanvasPage() {
+    const supabase = createClient()
+    const {
+        data: { user },
+    } = await supabase.auth.getUser()
+
+    redirect(user ? `/user/${user.id}` : '/authentication/login')
 }
-
-export default CanvasPage

@@ -30,7 +30,7 @@ export function ProfileCard({
                     loading='lazy'
                     src={imageUrl}
                     className='object-contain shrink-0 self-start rounded-full aspect-square shadow-[0px_1px_10px_rgba(0,123,255,0.15)] w-[84px]'
-                    alt={`${name}'s profile`}
+                    alt={`Photo of ${name}`}
                 />
                 <div className='flex flex-col flex-1 shrink justify-between basis-0 min-w-[240px]'>
                     <div>{description}</div>

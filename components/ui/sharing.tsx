@@ -2,108 +2,100 @@
 
 'use client'
 
-import { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
+import { useEffect, useState } from 'react'
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { IconButton } from '@/components/ui/icon-button'
 import {
-    Share2,
-    Linkedin,
-    Instagram,
-    Twitter,
     Facebook,
     Link,
+    Linkedin,
+    Share,
+    Share2,
+    Twitter,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-export default function SocialShare() {
-    const [url, setUrl] = useState('')
+export function shareUrl(canvasId: string) {
+    return `${window.location.origin}/canvas/share/${canvasId}`
+}
+
+export default function SocialShare({ canvasId }: { canvasId: string }) {
+    const [canNativeShare, setCanNativeShare] = useState(false)
 
     useEffect(() => {
-        // Only run on client-side
-        if (typeof window !== 'undefined') {
-            let currentUrl = window.location.href
-            currentUrl = currentUrl.replace('/edit/', '/share/')
-            setUrl(currentUrl)
-        }
+        setCanNativeShare(typeof navigator.share === 'function')
     }, [])
 
-    const handleShare = (platform: string) => {
-        let shareUrl = ''
-        const encodedUrl = encodeURIComponent(url)
-        const encodedText = encodeURIComponent('Check out this awesome CV using GApe easily!')
-
-        switch (platform) {
-            case 'linkedin':
-                shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}&text=${encodedText}${encodedUrl}`
-                break
-            case 'instagram':
-                // Instagram doesn't have a direct share URL, so we'll just open Instagram
-                shareUrl = 'https://www.instagram.com/'
-                break
-            case 'twitter':
-                shareUrl = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`
-                break
-            case 'facebook':
-                shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`
-                break
-            default:
-                break
+    const handleShare = (platform: 'linkedin' | 'twitter' | 'facebook') => {
+        const encodedUrl = encodeURIComponent(shareUrl(canvasId))
+        const encodedText = encodeURIComponent(
+            'Check out my CV, made with GApe!'
+        )
+        const targets = {
+            linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+            twitter: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`,
+            facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
         }
+        window.open(targets[platform], '_blank', 'noopener,noreferrer')
+    }
 
-        if (shareUrl) {
-            window.open(shareUrl, '_blank', 'noopener,noreferrer')
-        }
+    const nativeShare = () => {
+        navigator
+            .share({ title: document.title, url: shareUrl(canvasId) })
+            .catch((err: DOMException) => {
+                if (err.name !== 'AbortError') {
+                    toast.error('Could not open the share sheet.')
+                }
+            })
     }
 
     const copyToClipboard = () => {
         navigator.clipboard
-            .writeText(url)
-            .then(() => {
-                toast.success(
-                    'URL Copied. The share URL has been copied to your clipboard.'
-                )
-            })
-            .catch((err) => {
-                console.error('Failed to copy: ', err)
-                toast.error('Failed to copy the URL. Please try again.')
-            })
+            .writeText(shareUrl(canvasId))
+            .then(() => toast.success('Link copied to your clipboard.'))
+            .catch(() => toast.error('Could not copy the link. Try again.'))
     }
 
     return (
-        <div className='flex flex-col items-center justify-center bg-background'>
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant={'secondary'} size='icon'>
-                        <Share2 className='mr-2 h-4 w-4' />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                    <DropdownMenuItem onClick={() => handleShare('linkedin')}>
-                        <Linkedin className='mr-2 h-4 w-4' />
-                        LinkedIn
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => handleShare('instagram')}>
-                        <Instagram className='mr-2 h-4 w-4' />
-                        Instagram
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => handleShare('twitter')}>
-                        <Twitter className='mr-2 h-4 w-4' />X (Twitter)
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => handleShare('facebook')}>
-                        <Facebook className='mr-2 h-4 w-4' />
-                        Facebook
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={copyToClipboard}>
-                        <Link className='mr-2 h-4 w-4' />
-                        Copy URL
-                    </DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
-        </div>
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <IconButton label='Share' variant='secondary'>
+                    <Share2 className='h-4 w-4' />
+                </IconButton>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='end'>
+                {canNativeShare && (
+                    <>
+                        <DropdownMenuItem onClick={nativeShare}>
+                            <Share />
+                            Share via…
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                    </>
+                )}
+                <DropdownMenuItem onClick={() => handleShare('linkedin')}>
+                    <Linkedin />
+                    LinkedIn
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleShare('twitter')}>
+                    <Twitter />X (Twitter)
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleShare('facebook')}>
+                    <Facebook />
+                    Facebook
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={copyToClipboard}>
+                    <Link />
+                    Copy link
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
     )
 }

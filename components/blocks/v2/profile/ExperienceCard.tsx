@@ -23,7 +23,7 @@ export function WorkBlock_L({
                         loading='lazy'
                         src={logoUrl}
                         className='object-contain shrink-0 self-stretch my-auto aspect-square w-[38px]'
-                        alt='💼'
+                        alt={`${company} logo`}
                         onError={(e) => {
                             e.currentTarget.src =
                                 'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/office-building.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL29mZmljZS1idWlsZGluZy5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjMzLCJleHAiOjQ5NTA5NTEyMzN9.ien91kErUIhbmJpVP0eWXM8ndbd-x9SwZn1NkaSi8t7Nxoh6tQGGSvElwmaw3X-fUPU-y3Cz-oHQmhG49RksSA'
@@ -109,7 +109,7 @@ export function WorkBlock_M({
                         loading='lazy'
                         src={logoUrl}
                         className='object-contain shrink-0 self-stretch my-auto aspect-square w-[38px] h-[38px]'
-                        alt='💼'
+                        alt={`${company} logo`}
                         onError={(e) => {
                             e.currentTarget.src =
                                 'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/office-building.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL29mZmljZS1idWlsZGluZy5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MzUxMjMzLCJleHAiOjQ5NTA5NTEyMzN9.ien91kErUIhbmJpVP0eWXM8ndbd-x9SwZn1NkaSi8t7Nxoh6tQGGSvElwmaw3X-fUPU-y3Cz-oHQmhG49RksSA'

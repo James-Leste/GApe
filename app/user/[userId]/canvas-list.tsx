@@ -3,7 +3,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import { IconButton } from '@/components/ui/icon-button'
 import {
     Table,
     TableBody,
@@ -50,24 +50,32 @@ export function CanvasList({
                         </TableCell>
                         <TableCell>
                             <div className='flex space-x-2'>
-                                <Link href={`/canvas/edit/${canvas.id}`}>
-                                    <Button variant='outline' size='icon'>
+                                <IconButton
+                                    asChild
+                                    label={`Edit ${canvas.name}`}
+                                    variant='outline'
+                                >
+                                    <Link href={`/canvas/edit/${canvas.id}`}>
                                         <Pencil className='h-4 w-4' />
-                                    </Button>
-                                </Link>
-                                <Link href={`/canvas/share/${canvas.id}`}>
-                                    <Button variant='outline' size='icon'>
+                                    </Link>
+                                </IconButton>
+                                <IconButton
+                                    asChild
+                                    label={`Open shared page of ${canvas.name}`}
+                                    variant='outline'
+                                >
+                                    <Link href={`/canvas/share/${canvas.id}`}>
                                         <Share2 className='h-4 w-4' />
-                                    </Button>
-                                </Link>
-                                <Button
+                                    </Link>
+                                </IconButton>
+                                <IconButton
+                                    label={`Delete ${canvas.name}`}
                                     variant='destructive'
-                                    size='icon'
                                     className='bg-red-600 hover:bg-red-700'
                                     onClick={() => handleDelete(canvas.id)}
                                 >
                                     <Trash2 className='h-4 w-4' />
-                                </Button>
+                                </IconButton>
                             </div>
                         </TableCell>
                     </TableRow>

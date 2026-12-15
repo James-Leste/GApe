@@ -6,6 +6,7 @@ import './globals.css'
 import UserInfo from '@/components/ui/userInfo'
 import HeaderMenu from '@/components/ui/headerMenu'
 import { Toaster } from '@/components/ui/sonner'
+import { TooltipProvider } from '@/components/ui/tooltip'
 
 const geistSans = localFont({
     src: './fonts/GeistVF.woff',
@@ -32,14 +33,16 @@ export default function RootLayout({
     return (
         <html lang='en' suppressHydrationWarning className='h-full'>
             <body
-                className={`${geistSans.variable} ${geistMono.variable} antialiased w-full h-full`}
+                className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased w-full h-full`}
             >
-                <div className='flex flex-col h-full'>
-                    <HeaderMenu>
-                        <UserInfo />
-                    </HeaderMenu>
-                    <div className='flex-grow'>{children}</div>
-                </div>
+                <TooltipProvider delayDuration={300}>
+                    <div className='flex flex-col h-full'>
+                        <HeaderMenu>
+                            <UserInfo />
+                        </HeaderMenu>
+                        <div className='flex-grow'>{children}</div>
+                    </div>
+                </TooltipProvider>
 
                 <Toaster closeButton />
             </body>

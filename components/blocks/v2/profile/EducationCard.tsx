@@ -32,7 +32,7 @@ export function EduBlock_L({
                         loading='lazy'
                         src={logoUrl}
                         className='object-contain shrink-0 self-stretch    h-12 w-12'
-                        alt='🏫'
+                        alt={`${institution} logo`}
                         onError={(e) => {
                             e.currentTarget.src =
                                 'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/university.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3VuaXZlcnNpdHkucG5nIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzM1MTIzMywiZXhwIjo0OTUwOTUxMjMzfQ.oKMthzaiyZ2v16HsS57xNej7x-Z2YvTT1ApEWv7-LKFIAeiQuX3lqxE2erAREymktmsbitAxMxdLpUO-6dEYDg'
@@ -107,7 +107,7 @@ export function EduBlock_M({
                         loading='lazy'
                         src={logoUrl}
                         className='object-contain shrink-0 self-stretch    aspect-[1.36] w-[38px]'
-                        alt='🏫'
+                        alt={`${institution} logo`}
                         onError={(e) => {
                             e.currentTarget.src =
                                 'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/sign/Gape/block_template/university.png?token=eyJraWQiOiJiOTJmZDA0Yy02NWZjLTQ0M2ItOTY4YS1mM2Q1ODYzMjEwYjIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJHYXBlL2Jsb2NrX3RlbXBsYXRlL3VuaXZlcnNpdHkucG5nIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzM1MTIzMywiZXhwIjo0OTUwOTUxMjMzfQ.oKMthzaiyZ2v16HsS57xNej7x-Z2YvTT1ApEWv7-LKFIAeiQuX3lqxE2erAREymktmsbitAxMxdLpUO-6dEYDg'
