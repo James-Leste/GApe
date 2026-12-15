@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented 3544fb1 |
 | Priority | P1 |
 | Area | Landing page |
-| Owner | Grok Build agent |
+| Owner | — |
 | Depends on | — |
 | Related | [57](57-landing-empty-about-section.md), [58](58-landing-actions-equal-weight.md), [0](0-auth-placeholder-intro-panel.md) |
 | Files | `app/page.tsx`, `components/page-preview.tsx`, `app/authentication/layout.tsx` |

@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented 3544fb1 |
 | Priority | P1 |
 | Area | Landing page |
-| Owner | Grok Build agent |
+| Owner | — |
 | Depends on | — |
 | Related | [35](35-toolbar-on-wrong-pages.md), [53](53-dashboard-back-to-home-pointless.md), [56](56-landing-does-not-explain-product.md) |
 | Files | `app/page.tsx` |

@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented 3544fb1 |
 | Priority | P2 |
 | Area | Landing page |
-| Owner | Grok Build agent |
+| Owner | — |
 | Depends on | — |
 | Related | [56](56-landing-does-not-explain-product.md), [64](64-full-height-sections-overflow-header.md) |
 | Files | `app/page.tsx` |
