@@ -63,7 +63,7 @@ export default function SocialShare({ canvasId }: { canvasId: string }) {
     }
 
     return (
-        <DropdownMenu>
+        <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
                 <IconButton label='Share' variant='secondary'>
                     <Share2 className='h-4 w-4' />
