@@ -7,7 +7,7 @@
 | Area | Share menu |
 | Owner | — |
 | Depends on | — |
-| Related | [45](45-share-links-generic-previews.md) |
+| Related | [45](45-share-links-generic-previews.md), [68](68-header-menus-hide-scrollbar.md) |
 | Files | `components/ui/sharing.tsx`, `components/ui/previewButton.tsx`, `components/ui/headerMenu.tsx` |
 | Updated | 2026-12-15 |
 

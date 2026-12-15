@@ -7,7 +7,7 @@
 | Area | Header |
 | Owner | — |
 | Depends on | — |
-| Related | [12](12-header-stale-after-login.md), [37](37-sign-out-reports-success-early.md), [47](47-create-canvas-hidden-in-hover-card.md) |
+| Related | [12](12-header-stale-after-login.md), [37](37-sign-out-reports-success-early.md), [47](47-create-canvas-hidden-in-hover-card.md), [68](68-header-menus-hide-scrollbar.md) |
 | Files | `components/ui/userInfo.tsx`, `components/ui/account-menu.tsx` |
 | Updated | 2026-12-15 |
 
