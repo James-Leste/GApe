@@ -10,10 +10,10 @@ export default function AuthLayout({
     children: React.ReactNode
 }) {
     return (
-        <div className='grid min-h-full bg-customeBG1 lg:grid-cols-2'>
+        <div className='grid h-full grid-rows-1 bg-customeBG1 lg:grid-cols-2'>
             <BrandPanel />
-            <main className='flex items-center justify-center px-4 py-10 sm:px-8'>
-                <div className='w-full max-w-sm'>{children}</div>
+            <main className='flex overflow-y-auto px-4 py-10 sm:px-8'>
+                <div className='m-auto w-full max-w-sm'>{children}</div>
             </main>
         </div>
     )
@@ -21,7 +21,7 @@ export default function AuthLayout({
 
 function BrandPanel() {
     return (
-        <aside className='hidden flex-col justify-center gap-10 border-r border-customeBorder/50 bg-customeBG2 px-12 py-10 lg:flex xl:px-20'>
+        <aside className='hidden flex-col justify-center gap-10 overflow-hidden border-r border-customeBorder/50 bg-customeBG2 px-12 py-10 lg:flex xl:px-20'>
             <div className='flex max-w-md flex-col gap-3'>
                 <h2 className='text-3xl font-semibold leading-tight text-customeText2'>
                     Build a one-page CV in minutes.
@@ -32,7 +32,7 @@ function BrandPanel() {
                     print it.
                 </p>
             </div>
-            <PagePreview />
+            <PagePreview className='[@media(max-height:767px)]:hidden' />
             <ul className='flex flex-col gap-3 text-sm text-customeText2'>
                 <li className='flex items-center gap-2'>
                     <LayoutGrid className='h-4 w-4 text-customeText1' />

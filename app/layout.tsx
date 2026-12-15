@@ -40,7 +40,7 @@ export default function RootLayout({
                         <HeaderMenu>
                             <UserInfo />
                         </HeaderMenu>
-                        <div className='flex-grow'>{children}</div>
+                        <div className='min-h-0 flex-grow'>{children}</div>
                     </div>
                 </TooltipProvider>
 

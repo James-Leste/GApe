@@ -819,7 +819,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     }
 
     return (
-        <div className='flex  bg-customeBG1 p-4 justify-center print:bg-white print:p-0'>
+        <div className='flex h-full gap-2 overflow-hidden bg-customeBG1 p-4 print:block print:h-auto print:overflow-visible print:bg-white print:p-0'>
             <Sheet
                 modal={true}
                 defaultOpen={false}
@@ -937,8 +937,8 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                 </SheetContent>
             </Sheet>
 
-            <div className='flex  gap-2 '>
-                <div className='bg-white min-w-[48rem] min-h-[100%] p-2  border-2 border-customeBorder rounded-md print:w-full print:min-w-0 print:rounded-none print:border-0 print:p-0'>
+            <div className='min-w-0 flex-1 overflow-auto print:overflow-visible'>
+                <div className='mx-auto w-fit bg-white min-w-[48rem] min-h-full p-2  border-2 border-customeBorder rounded-md print:w-full print:min-w-0 print:rounded-none print:border-0 print:p-0'>
                     <DragDropContext onDragEnd={onDragEnd}>
                         {Object.keys(columns).length != 0 ? (
                             <Parent className=''>
@@ -953,12 +953,12 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                         ) : null}
                     </DragDropContext>
                 </div>
-                <div className='bg-customeBG2 p-2 border-2 rounded-md border-customeBorder flex flex-col gap-1 h-[calc(100vh-2rem)] overflow-y-auto sticky top-4 print:hidden'>
-                    <div>
-                        <p className='font-medium text-center py-2 text-customeText2'>
-                            Click on the component that you would like to use.
-                        </p>
-                    </div>
+            </div>
+            <div className='shrink-0 bg-customeBG2 py-2 border-2 rounded-md border-customeBorder overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] print:hidden'>
+                <div className='box-content flex w-96 flex-col gap-1 overflow-x-clip px-2'>
+                    <p className='font-medium text-center py-2 text-customeText2'>
+                        Click on the component that you would like to use.
+                    </p>
 
                     {templates.length === 0 ? (
                         <div>

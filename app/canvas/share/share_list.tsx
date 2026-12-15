@@ -826,7 +826,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     }
 
     return (
-        <div className='flex flex-col h-full overflow-y-scroll justify-center items-center bg-customeBG1'>
+        <div className='flex flex-col min-h-full justify-center items-center bg-customeBG1'>
             <div className='p-2 w-[812px]'>
                 <Alert className=' hover:bg-white border-customeBorder'>
                     <Terminal className='h-4 w-4' />
