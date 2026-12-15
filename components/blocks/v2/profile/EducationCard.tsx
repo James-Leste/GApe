@@ -25,7 +25,7 @@ export function EduBlock_L({
     return (
         <div
             onClick={onClick}
-            className='flex flex-col gap-1 p-2  w-96 h-[236px] overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-2 hover:shadow-md hover:border-customeBorder'
+            className='flex flex-col gap-1 p-2  w-96 h-[236px] overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder'
         >
             <div className='flex shrink-0 flex-row w-full'>
                 <div className='flex min-w-0 gap-2 items-center w-full'>
@@ -97,7 +97,7 @@ export function EduBlock_M({
     return (
         <div
             onClick={onClick}
-            className='flex flex-col gap-1  p-2 w-96 h-[140px] overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-2 hover:shadow-md hover:border-customeBorder'
+            className='flex flex-col gap-1  p-2 w-96 h-[140px] overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder'
         >
             <div className='flex shrink-0 justify-between items-center w-full'>
                 <div className='flex min-w-0 gap-1 items-center w-full'>

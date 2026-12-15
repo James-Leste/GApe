@@ -16,7 +16,7 @@ export function WorkBlock_L({
     return (
         <div
             onClick={onClick}
-            className='flex w-96 h-[236px] flex-col p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-2 hover:shadow-md hover:border-customeBorder'
+            className='flex w-96 h-[236px] flex-col p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder'
         >
             <div className='flex shrink-0 gap-2 justify-between items-center w-full'>
                 <div className='flex min-w-0 flex-1 gap-2 items-center'>
@@ -105,7 +105,7 @@ export function WorkBlock_M({
     return (
         <div
             onClick={onClick}
-            className='flex  flex-col  w-96 h-[140px] gap-1 p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-2 hover:shadow-md hover:border-customeBorder'
+            className='flex  flex-col  w-96 h-[140px] gap-1 p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder'
         >
             <div className='flex shrink-0 gap-1 justify-between items-center w-full'>
                 <div className='flex min-w-0 flex-1 gap-2 items-center'>
