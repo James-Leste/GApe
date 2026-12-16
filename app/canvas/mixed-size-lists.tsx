@@ -108,7 +108,7 @@ function Item({ item, index }: { item: ItemType; index: number }) {
                         {...provided.dragHandleProps}
                         aria-label='Drag to move block'
                         title='Drag to move block'
-                        className={`absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-md border border-slate-300 bg-white/90 text-slate-500 shadow-sm transition-opacity hover:text-slate-900 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-customeBorder group-hover/item:opacity-100 [@media(hover:none)]:opacity-100 print:hidden ${
+                        className={`absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-md border border-border bg-paper/90 text-muted-foreground shadow-sm transition-opacity hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-hover/item:opacity-100 [@media(hover:none)]:opacity-100 print:hidden ${
                             snapshot.isDragging
                                 ? 'cursor-grabbing opacity-100'
                                 : 'cursor-grab opacity-0 active:cursor-grabbing'
@@ -140,7 +140,7 @@ const StyledList = styled.div<StyledListProps>`
     gap: 0.5rem;
     border-radius: 0.375rem;
     background-color: ${(props) =>
-        props.isDraggingOver ? 'rgb(237 225 209)' : 'inherit'};
+        props.isDraggingOver ? 'hsl(var(--primary) / 0.08)' : 'inherit'};
     height: 100%;
     width: 24rem;
 `
@@ -849,15 +849,15 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                 [
                     {
                         borderRadius: '0.5rem',
-                        boxShadow: '0 0 0 0 rgba(166, 153, 134, 0)',
+                        boxShadow: '0 0 0 0 hsl(var(--primary) / 0)',
                     },
                     {
                         borderRadius: '0.5rem',
-                        boxShadow: '0 0 0 4px rgba(166, 153, 134, 0.9)',
+                        boxShadow: '0 0 0 4px hsl(var(--primary) / 0.9)',
                     },
                     {
                         borderRadius: '0.5rem',
-                        boxShadow: '0 0 0 0 rgba(166, 153, 134, 0)',
+                        boxShadow: '0 0 0 0 hsl(var(--primary) / 0)',
                     },
                 ],
                 { duration: 900, iterations: 2, easing: 'ease-in-out' }
@@ -972,7 +972,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     const showOverflow = canvasReady && pageOverflow
 
     return (
-        <div className='flex h-full gap-2 overflow-hidden bg-customeBG1 p-4 print:block print:h-auto print:overflow-visible print:bg-white print:p-0'>
+        <div className='flex h-full gap-2 overflow-hidden bg-background p-4 print:block print:h-auto print:overflow-visible print:bg-paper print:p-0'>
             <Sheet
                 modal={true}
                 defaultOpen={false}
@@ -1057,7 +1057,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                         <Input
                                             required
                                             id={template_id}
-                                            className='col-span-4 bg-white'
+                                            className='col-span-4 bg-paper'
                                             type='text'
                                             name={template_id}
                                             defaultValue={content}
@@ -1094,16 +1094,16 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                 {showOverflow ? (
                     <div
                         role='status'
-                        className='sticky left-0 top-0 z-20 mb-2 flex items-center gap-2 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 shadow-sm print:hidden'
+                        className='sticky left-0 top-0 z-20 mb-2 flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-foreground shadow-sm print:hidden'
                     >
-                        <TriangleAlert className='size-4 shrink-0' />
+                        <TriangleAlert className='size-4 shrink-0 text-destructive' />
                         Content runs past one page. Move or remove the blocks
                         below the dashed line to fit it on one page.
                     </div>
                 ) : null}
                 <div
                     ref={sheetRef}
-                    className='relative mx-auto mb-4 min-h-[297mm] w-[210mm] bg-white p-2 shadow-md ring-1 ring-customeBorder print:mb-0 print:min-h-0 print:w-full print:shadow-none print:ring-0'
+                    className='relative mx-auto mb-4 min-h-[297mm] w-[210mm] bg-paper p-2 shadow-md ring-1 ring-border print:mb-0 print:min-h-0 print:w-full print:shadow-none print:ring-0'
                 >
                     <DragDropContext onDragEnd={onDragEnd}>
                         {Object.keys(columns).length != 0 ? (
@@ -1127,12 +1127,12 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                     ) : null}
                 </div>
             </div>
-            <div className='shrink-0 bg-customeBG2 py-2 border-2 rounded-md border-customeBorder overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] print:hidden'>
+            <div className='shrink-0 bg-muted py-2 border-2 rounded-md border-border overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] print:hidden'>
                 <div
                     aria-busy={isAddingBlock}
                     className={`box-content flex w-96 flex-col gap-1 overflow-x-clip px-2 transition-opacity ${isAddingBlock ? 'pointer-events-none opacity-60' : ''}`}
                 >
-                    <p className='font-medium text-center py-2 text-customeText2'>
+                    <p className='font-medium text-center py-2 text-foreground'>
                         Click on the component that you would like to use.
                     </p>
 
@@ -1143,8 +1143,8 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                             role='alert'
                             className='flex flex-col items-center gap-3 px-4 py-8 text-center'
                         >
-                            <CircleAlert className='size-6 text-red-600' />
-                            <p className='text-sm text-customeText2'>
+                            <CircleAlert className='size-6 text-destructive' />
+                            <p className='text-sm text-foreground'>
                                 Couldn&apos;t load the block types.
                             </p>
                             <Button variant='outline' onClick={retryTemplates}>
@@ -1166,7 +1166,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
             {/* 
 
-            <div className='col-span-1 bg-red-20 flex flex-col'>
+            <div className='col-span-1 flex flex-col'>
                 <div>Choose your block</div>
 
                 <div>Make changes to your profile here.</div>
@@ -1211,12 +1211,12 @@ function PageEndMarker({ overflowing }: { overflowing: boolean }) {
             <div
                 aria-hidden
                 className={`pointer-events-none absolute inset-x-0 top-[calc(297mm_-_2px)] z-10 border-t-2 border-dashed print:hidden ${
-                    overflowing ? 'border-red-500' : 'border-customeBorder/70'
+                    overflowing ? 'border-destructive' : 'border-primary/60'
                 }`}
             >
                 <span
-                    className={`absolute bottom-full right-2 rounded-t px-1.5 py-0.5 text-xs font-medium text-white ${
-                        overflowing ? 'bg-red-500' : 'bg-customeBorder'
+                    className={`absolute bottom-full right-2 rounded-t px-1.5 py-0.5 text-xs font-medium ${
+                        overflowing ? 'bg-destructive text-destructive-foreground' : 'bg-primary text-primary-foreground'
                     }`}
                 >
                     End of page 1
@@ -1225,7 +1225,7 @@ function PageEndMarker({ overflowing }: { overflowing: boolean }) {
             {overflowing ? (
                 <div
                     aria-hidden
-                    className='pointer-events-none absolute inset-x-0 bottom-0 top-[297mm] z-10 bg-red-500/5 [background-image:repeating-linear-gradient(-45deg,rgb(239_68_68/0.15)_0_8px,transparent_8px_16px)] print:hidden'
+                    className='pointer-events-none absolute inset-x-0 bottom-0 top-[297mm] z-10 bg-destructive/5 [background-image:repeating-linear-gradient(-45deg,hsl(var(--destructive)/0.15)_0_8px,transparent_8px_16px)] print:hidden'
                 />
             ) : null}
         </>
@@ -1235,9 +1235,9 @@ function PageEndMarker({ overflowing }: { overflowing: boolean }) {
 function EmptyCanvasHint() {
     return (
         <div className='pointer-events-none absolute inset-x-0 top-0 flex justify-center px-8 pt-40 print:hidden'>
-            <div className='flex max-w-sm flex-col items-center gap-2 rounded-lg border-2 border-dashed border-customeBorder/60 bg-white px-8 py-10 text-center'>
-                <MousePointerClick className='size-8 text-customeBorder' />
-                <p className='font-medium text-customeText2'>
+            <div className='flex max-w-sm flex-col items-center gap-2 rounded-lg border-2 border-dashed border-border bg-paper px-8 py-10 text-center'>
+                <MousePointerClick className='size-8 text-primary' />
+                <p className='font-medium text-foreground'>
                     Add your first block from the panel on the right
                 </p>
                 <p className='text-sm text-muted-foreground'>
@@ -1251,13 +1251,13 @@ function EmptyCanvasHint() {
 
 function CanvasError({ onRetry }: { onRetry: () => void }) {
     return (
-        <div className='absolute inset-0 z-10 flex justify-center bg-white px-8 pt-40 print:hidden'>
+        <div className='absolute inset-0 z-10 flex justify-center bg-paper px-8 pt-40 print:hidden'>
             <div
                 role='alert'
                 className='flex max-w-sm flex-col items-center gap-3 text-center'
             >
-                <CircleAlert className='size-8 text-red-600' />
-                <p className='font-medium text-customeText2'>
+                <CircleAlert className='size-8 text-destructive' />
+                <p className='font-medium text-foreground'>
                     We couldn&apos;t load this canvas
                 </p>
                 <p className='text-sm text-muted-foreground'>
@@ -1281,14 +1281,14 @@ function CanvasSkeleton() {
         <div
             role='status'
             aria-label='Loading canvas'
-            className='absolute inset-0 z-10 flex justify-center gap-2 bg-white p-2 print:hidden'
+            className='absolute inset-0 z-10 flex justify-center gap-2 bg-paper p-2 print:hidden'
         >
             {columns.map((heights, column) => (
                 <div key={column} className='flex w-96 flex-col gap-2'>
                     {heights.map((height, index) => (
                         <div
                             key={index}
-                            className={`${height} animate-pulse rounded-lg bg-slate-100`}
+                            className={`${height} animate-pulse rounded-lg bg-muted`}
                         />
                     ))}
                 </div>
@@ -1308,7 +1308,7 @@ function PickerSkeleton() {
             {heights.map((height, index) => (
                 <div
                     key={index}
-                    className={`${height} w-96 animate-pulse rounded-lg bg-white/60`}
+                    className={`${height} w-96 animate-pulse rounded-lg bg-background/60`}
                 />
             ))}
         </div>

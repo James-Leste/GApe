@@ -9,7 +9,7 @@ export default async function UserInfo() {
 
     return (
         <div className='items-center flex'>
-            <div className='text-customeText1'>
+            <div className='text-primary'>
                 {error || !data?.user ? (
                     <a href='/authentication/login'>Login</a>
                 ) : (

@@ -59,8 +59,8 @@ export default function RegisterPage() {
         return (
             <AuthCard title='Check your email'>
                 <div className='flex flex-col items-center gap-4 text-center'>
-                    <MailCheck className='h-10 w-10 text-customeText1' />
-                    <p className='text-sm text-customeText2'>
+                    <MailCheck className='h-10 w-10 text-primary' />
+                    <p className='text-sm text-foreground'>
                         We sent a confirmation link to{' '}
                         <span className='font-medium'>{sentTo}</span>. Open
                         it to activate your account, then log in.

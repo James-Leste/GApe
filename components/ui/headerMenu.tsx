@@ -62,17 +62,17 @@ function ToolBar({ canvasId }: { canvasId: string }) {
         <div className='flex min-w-0 justify-between w-full items-center gap-4'>
             <nav
                 aria-label='Breadcrumb'
-                className='flex min-w-0 items-center gap-1 text-sm text-customeText2'
+                className='flex min-w-0 items-center gap-1 text-sm text-foreground'
             >
                 {canvas ? (
                     <>
                         <Link
                             href={`/user/${canvas.userId}`}
-                            className='shrink-0 text-customeText2/70 underline-offset-4 hover:text-customeText2 hover:underline'
+                            className='shrink-0 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline'
                         >
                             My canvases
                         </Link>
-                        <ChevronRight className='h-4 w-4 shrink-0 text-customeText2/50' />
+                        <ChevronRight className='h-4 w-4 shrink-0 text-foreground/50' />
                         <span
                             aria-current='page'
                             className='truncate font-medium'
@@ -119,11 +119,11 @@ export default function HeaderMenu({ children }: HeaderMenuProps) {
     const shareCanvasId = pathname.match(/^\/canvas\/share\/([^/]+)/)?.[1]
 
     return (
-        <header className='sticky top-0 z-50 w-full border-border/40 bg-background/95 backdrop-blur border-b border-customeBorder supports-[backdrop-filter]:bg-background/70 print:hidden  flex justify-center'>
+        <header className='sticky top-0 z-50 w-full bg-background/95 backdrop-blur border-b border-border supports-[backdrop-filter]:bg-background/70 print:hidden  flex justify-center'>
             <div className=' container flex h-14 items-center '>
                 <div className='mx-4 gap-4  flex items-center justify-between w-full'>
                     <div className=' h-full pl-9 pr-9 flex flex-col justify-center items-center '>
-                        <div className='text-customeText1 text-2xl font-semibold break-words'>
+                        <div className='text-primary text-2xl font-semibold break-words'>
                             <a href='/'>GApe</a>
                         </div>
                     </div>

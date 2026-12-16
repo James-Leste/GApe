@@ -71,7 +71,6 @@ export function CanvasList({
                                 <IconButton
                                     label={`Delete ${canvas.name}`}
                                     variant='destructive'
-                                    className='bg-red-600 hover:bg-red-700'
                                     onClick={() => handleDelete(canvas.id)}
                                 >
                                     <Trash2 className='h-4 w-4' />

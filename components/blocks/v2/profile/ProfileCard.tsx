@@ -14,9 +14,9 @@ export function ProfileCard({
     return (
         <div
             onClick={onClick}
-            className='flex flex-col p-2 w-96 h-[140px] bg-white rounded-lg border border-solid border-slate-300'
+            className='flex flex-col p-2 w-96 h-[140px] bg-paper rounded-lg border border-solid border-border'
         >
-            <div className='flex gap-1 items-center self-start text-xl font-semibold text-black'>
+            <div className='flex gap-1 items-center self-start text-xl font-semibold text-foreground'>
                 <div className='self-stretch my-auto'>{name}</div>
                 <img
                     loading='lazy'
@@ -25,11 +25,11 @@ export function ProfileCard({
                     alt=''
                 />
             </div>
-            <div className='flex gap-2 mt-4 w-full text-xs text-neutral-700'>
+            <div className='flex gap-2 mt-4 w-full text-xs text-muted-foreground'>
                 <img
                     loading='lazy'
                     src={imageUrl}
-                    className='object-contain shrink-0 self-start rounded-full aspect-square shadow-[0px_1px_10px_rgba(0,123,255,0.15)] w-[84px]'
+                    className='object-contain shrink-0 self-start rounded-full aspect-square shadow-[0px_1px_10px_hsl(var(--primary)/0.15)] w-[84px]'
                     alt={`Photo of ${name}`}
                 />
                 <div className='flex flex-col flex-1 shrink justify-between basis-0 min-w-[240px]'>
@@ -61,7 +61,7 @@ export function ProfileCard({
                     {tags.map((tag, index) => (
                         <div
                             key={index}
-                            className='overflow-hidden gap-2.5 px-0.5 py-1 bg-green-300 rounded-sm border border-black border-solid'
+                            className='overflow-hidden gap-2.5 px-0.5 py-1 bg-primary/5 rounded-sm border border-primary/30 border-solid'
                         >
                             {tag}
                         </div>

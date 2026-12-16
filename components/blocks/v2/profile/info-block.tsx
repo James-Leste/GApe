@@ -31,8 +31,8 @@ export function InfoBlock_L({
 }) {
     function Tag({ name }: { name: string }) {
         return (
-            <div className='mr-2 h-[22px] px-0.5 py-1 bg-green-300 rounded-sm border border-black justify-center items-center gap-2.5 inline-flex align-middle'>
-                <div className='text-black text-sm font-medium leading-[14px]'>
+            <div className='mr-2 h-[22px] px-0.5 py-1 bg-primary/5 rounded-sm border border-primary/30 justify-center items-center gap-2.5 inline-flex align-middle'>
+                <div className='text-primary text-sm font-medium leading-[14px]'>
                     {name}
                 </div>
             </div>
@@ -42,7 +42,7 @@ export function InfoBlock_L({
     return (
         <div
             onClick={onClick}
-            className='relative group w-96 h-[236px] p-2 bg-white rounded-lg border border-slate-300 flex flex-col gap-2 overflow-hidden hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder cursor-pointer'
+            className='relative group w-96 h-[236px] p-2 bg-paper rounded-lg border border-border flex flex-col gap-2 overflow-hidden hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
         >
             <div className='flex w-full shrink-0 flex-row gap-2 pb-2 border-b'>
                 <img
@@ -96,7 +96,7 @@ export function InfoBlock_M({
     return (
         <div
             onClick={onClick}
-            className='relative group w-96 h-[140px] p-2 bg-white rounded-lg border border-slate-300 flex flex-col overflow-hidden hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder cursor-pointer'
+            className='relative group w-96 h-[140px] p-2 bg-paper rounded-lg border border-border flex flex-col overflow-hidden hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
         >
             <div className='flex min-h-0 w-full flex-1 gap-2'>
                 <img
@@ -108,7 +108,7 @@ export function InfoBlock_M({
                     }}
                 />
                 <div className='flex min-w-0 flex-1 flex-col'>
-                    <div className='text-black text-xl font-semibold flex min-w-0 gap-1 items-center'>
+                    <div className='text-foreground text-xl font-semibold flex min-w-0 gap-1 items-center'>
                         <span className='truncate'>{blockData.name}</span>
                         <BlockLink
                             href={blockData.url}
@@ -121,7 +121,7 @@ export function InfoBlock_M({
                     <FillText textClassName='text-sm'>
                         {blockData.description}
                     </FillText>
-                    <div className='flex shrink-0 justify-between gap-2 text-neutral-700 text-xs font-normal'>
+                    <div className='flex shrink-0 justify-between gap-2 text-muted-foreground text-xs font-normal'>
                         <Contact icon={Phone} value={blockData.phone} />
                         <Contact icon={Mail} value={blockData.email} />
                     </div>

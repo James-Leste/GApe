@@ -91,10 +91,10 @@ export default function UserPage() {
     }
 
     return (
-        <div className='bg-customeBG1 min-h-full'>
+        <div className='bg-background min-h-full'>
             <div className='container mx-auto p-4 space-y-8 '>
                 <div className='flex justify-between items-center'>
-                    <h1 className='text-3xl font-bold text-customeText2'>
+                    <h1 className='text-3xl font-bold text-foreground'>
                         User Information
                     </h1>
                     <Link href='/'>
@@ -104,7 +104,7 @@ export default function UserPage() {
                 <UserInfo user={user} />
                 <div>
                     <div className='flex flex-row items-center justify-between'>
-                        <h2 className='text-2xl font-bold mb-4 text-customeText2'>
+                        <h2 className='text-2xl font-bold mb-4 text-foreground'>
                             Your Canvases
                         </h2>
 

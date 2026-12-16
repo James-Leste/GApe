@@ -20,14 +20,14 @@ export function AuthCard({
         <div className='flex flex-col gap-4'>
             <Link
                 href='/'
-                className='inline-flex w-fit items-center gap-1 text-sm text-customeText2/80 hover:text-customeText2'
+                className='inline-flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground'
             >
                 <ArrowLeft className='h-4 w-4' />
                 Back to home
             </Link>
-            <div className='rounded-2xl border border-customeBorder/60 bg-white p-6 shadow-sm sm:p-8'>
+            <div className='rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8'>
                 <div className='mb-6 flex flex-col gap-1.5'>
-                    <h1 className='text-2xl font-semibold text-customeText2'>
+                    <h1 className='text-2xl font-semibold text-foreground'>
                         {title}
                     </h1>
                     {description && (
@@ -39,7 +39,7 @@ export function AuthCard({
                 {children}
             </div>
             {footer && (
-                <p className='text-center text-sm text-customeText2'>
+                <p className='text-center text-sm text-foreground'>
                     {footer}
                 </p>
             )}
@@ -57,7 +57,7 @@ export function AuthLink({
     return (
         <Link
             href={href}
-            className='font-medium text-customeText1 underline-offset-4 hover:underline'
+            className='font-medium text-primary underline-offset-4 hover:underline'
         >
             {children}
         </Link>

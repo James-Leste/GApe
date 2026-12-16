@@ -4,25 +4,8 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-    --background: #ffffff;
-    --foreground: #171717;
-}
-
-/* @media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
-} */
-
 html {
     scroll-behavior: smooth;
-}
-
-body {
-    color: var(--foreground);
-    background: var(--background);
 }
 
 /* A zero page margin leaves browsers no room for their own date, title and URL headers. */
@@ -37,61 +20,54 @@ body {
     }
 }
 
-/* HSL format */
+/* Catppuccin Latte (light) and Mocha (dark), as space-separated HSL so Tailwind opacity modifiers work. */
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 240 10% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 240 10% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 240 10% 3.9%;
-        --primary: 142, 77%, 73%;
-        --primary-foreground: 0, 0%, 0%;
-        --secondary: 240 4.8% 95.9%;
-        --secondary-foreground: 240 5.9% 10%;
-        --muted: 240 4.8% 95.9%;
-        --muted-foreground: 240 3.8% 46.1%;
-        --accent: 240 4.8% 95.9%;
-        --accent-foreground: 240 5.9% 10%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 240 5.9% 90%;
-        --input: 240 5.9% 90%;
-        --ring: 142.1 76.2% 36.3%;
+        --background: 220 23.1% 94.9%; /* base */
+        --foreground: 233.8 16% 35.5%; /* text */
+        --card: 0 0% 100%; /* white; blue text is below 4.5:1 on base */
+        --card-foreground: 233.8 16% 35.5%; /* text */
+        --popover: 220 23.1% 94.9%; /* base */
+        --popover-foreground: 233.8 16% 35.5%; /* text */
+        --primary: 219.9 91.5% 53.9%; /* blue */
+        --primary-foreground: 0 0% 100%; /* white; base on blue is below 4.5:1 */
+        --secondary: 220 20.7% 88.6%; /* crust */
+        --secondary-foreground: 233.8 16% 35.5%; /* text */
+        --muted: 220 22% 92%; /* mantle */
+        --muted-foreground: 233.3 12.8% 41.4%; /* subtext1; subtext0 is below 4.5:1 on base */
+        --accent: 222.9 15.9% 82.7%; /* surface0 */
+        --accent-foreground: 233.8 16% 35.5%; /* text */
+        --destructive: 347.1 86.7% 44.1%; /* red */
+        --destructive-foreground: 220 23.1% 94.9%; /* base */
+        --border: 225 13.6% 76.9%; /* surface1 */
+        --input: 228 11.2% 65.1%; /* overlay0 */
+        --ring: 219.9 91.5% 53.9%; /* blue */
+        /* The CV sheet stays white so it prints like paper. */
+        --paper: 0 0% 100%;
         --radius: 0.5rem;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
     }
 
     .dark {
-        --background: 20 14.3% 4.1%;
-        --foreground: 0 0% 95%;
-        --card: 24 9.8% 10%;
-        --card-foreground: 0 0% 95%;
-        --popover: 0 0% 9%;
-        --popover-foreground: 0 0% 95%;
-        --primary: 142.1 70.6% 45.3%;
-        --primary-foreground: 144.9 80.4% 10%;
-        --secondary: 240 3.7% 15.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 15%;
-        --muted-foreground: 240 5% 64.9%;
-        --accent: 12 6.5% 15.1%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 85.7% 97.3%;
-        --border: 240 3.7% 15.9%;
-        --input: 240 3.7% 15.9%;
-        --ring: 142.4 71.8% 29.2%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
+        --background: 240 21.1% 14.9%; /* base */
+        --foreground: 226.2 63.9% 88%; /* text */
+        --card: 240 21.1% 14.9%;
+        --card-foreground: 226.2 63.9% 88%;
+        --popover: 240 21.1% 14.9%;
+        --popover-foreground: 226.2 63.9% 88%;
+        --primary: 217.2 91.9% 75.9%; /* blue */
+        --primary-foreground: 240 22.7% 8.6%; /* crust */
+        --secondary: 240 22.7% 8.6%; /* crust */
+        --secondary-foreground: 226.2 63.9% 88%;
+        --muted: 240 21.3% 12%; /* mantle */
+        --muted-foreground: 226.7 35.3% 80%; /* subtext1 */
+        --accent: 236.8 16.2% 22.9%; /* surface0 */
+        --accent-foreground: 226.2 63.9% 88%;
+        --destructive: 343.3 81.2% 74.9%; /* red */
+        --destructive-foreground: 240 22.7% 8.6%;
+        --border: 234.3 13.2% 31.2%; /* surface1 */
+        --input: 230.8 10.7% 47.5%; /* overlay0 */
+        --ring: 217.2 91.9% 75.9%;
+        --paper: 0 0% 100%;
     }
 }
 
@@ -100,6 +76,6 @@ body {
         @apply border-border;
     }
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background text-foreground print:bg-paper;
     }
 }

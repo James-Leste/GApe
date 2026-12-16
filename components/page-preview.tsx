@@ -7,7 +7,7 @@ export function PagePreview({ className }: { className?: string }) {
         <div
             aria-hidden
             className={cn(
-                'w-full max-w-sm rounded-xl border border-customeBorder/60 bg-white p-3 shadow-md',
+                'w-full max-w-sm rounded-xl border border-border bg-paper p-3 shadow-md',
                 className
             )}
         >
@@ -37,7 +37,7 @@ function PreviewBlock({
     return (
         <div
             className={cn(
-                'flex flex-col gap-1.5 rounded-md border border-slate-200 p-2',
+                'flex flex-col gap-1.5 rounded-md border border-border p-2',
                 tall ? 'h-28' : 'h-16'
             )}
         >
@@ -46,18 +46,18 @@ function PreviewBlock({
                     className={cn(
                         'rounded-sm',
                         avatar
-                            ? 'h-7 w-6 bg-customeBG2'
-                            : 'h-3 w-3 bg-customeText1/30'
+                            ? 'h-7 w-6 bg-accent'
+                            : 'h-3 w-3 bg-primary/30'
                     )}
                 />
-                <div className='h-2 w-1/2 rounded-full bg-customeText2/70' />
+                <div className='h-2 w-1/2 rounded-full bg-foreground/70' />
             </div>
-            <div className='h-1.5 w-full rounded-full bg-slate-200' />
-            <div className='h-1.5 w-5/6 rounded-full bg-slate-200' />
+            <div className='h-1.5 w-full rounded-full bg-secondary' />
+            <div className='h-1.5 w-5/6 rounded-full bg-secondary' />
             {tall && (
                 <>
-                    <div className='h-1.5 w-full rounded-full bg-slate-200' />
-                    <div className='h-1.5 w-2/3 rounded-full bg-slate-200' />
+                    <div className='h-1.5 w-full rounded-full bg-secondary' />
+                    <div className='h-1.5 w-2/3 rounded-full bg-secondary' />
                 </>
             )}
         </div>

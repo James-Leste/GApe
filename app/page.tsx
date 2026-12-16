@@ -35,13 +35,13 @@ export default async function LandingPage() {
     } = await supabase.auth.getUser()
 
     return (
-        <div className='flex min-h-full flex-col bg-customeBG1'>
+        <div className='flex min-h-full flex-col bg-background'>
             <section className='mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-2'>
                 <div className='flex flex-col gap-6'>
-                    <h1 className='text-4xl font-semibold leading-tight text-customeText2 sm:text-5xl'>
+                    <h1 className='text-4xl font-semibold leading-tight text-foreground sm:text-5xl'>
                         Build a one-page CV in minutes.
                     </h1>
-                    <p className='max-w-xl text-lg text-customeText2/80'>
+                    <p className='max-w-xl text-lg text-muted-foreground'>
                         GApe (Get A Page Easily) lets you pick blocks for your
                         profile, education, work and projects, arrange them
                         on a page, then share a link or print it.
@@ -65,7 +65,7 @@ export default async function LandingPage() {
                                 <Button
                                     asChild
                                     variant='outline'
-                                    className='h-11 border-customeBorder bg-white px-6 text-customeText2 hover:bg-customeBG2 hover:text-customeText2'
+                                    className='h-11 border-border bg-card px-6 text-foreground hover:bg-accent hover:text-accent-foreground'
                                 >
                                     <Link href='/authentication/login'>
                                         Log in
@@ -80,12 +80,12 @@ export default async function LandingPage() {
 
             <section
                 aria-labelledby='how-it-works'
-                className='border-t border-customeBorder/50 bg-customeBG2'
+                className='border-t border-border bg-muted'
             >
                 <div className='mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-16'>
                     <h2
                         id='how-it-works'
-                        className='text-2xl font-semibold text-customeText2'
+                        className='text-2xl font-semibold text-foreground'
                     >
                         How it works
                     </h2>
@@ -93,20 +93,20 @@ export default async function LandingPage() {
                         {steps.map(({ icon: Icon, title, description }, i) => (
                             <li
                                 key={title}
-                                className='flex flex-col gap-3 rounded-2xl border border-customeBorder/60 bg-white p-6 shadow-sm'
+                                className='flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm'
                             >
                                 <div className='flex items-center gap-3'>
-                                    <span className='flex h-9 w-9 items-center justify-center rounded-full bg-customeBG1 text-customeText1'>
+                                    <span className='flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary'>
                                         <Icon className='h-5 w-5' />
                                     </span>
-                                    <span className='text-sm font-medium text-customeText2/70'>
+                                    <span className='text-sm font-medium text-muted-foreground'>
                                         Step {i + 1}
                                     </span>
                                 </div>
-                                <h3 className='text-lg font-semibold text-customeText2'>
+                                <h3 className='text-lg font-semibold text-foreground'>
                                     {title}
                                 </h3>
-                                <p className='text-customeText2/80'>
+                                <p className='text-muted-foreground'>
                                     {description}
                                 </p>
                             </li>
@@ -115,14 +115,14 @@ export default async function LandingPage() {
                 </div>
             </section>
 
-            <footer className='mt-auto border-t border-customeBorder/50'>
-                <div className='mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-6 text-sm text-customeText2/80'>
+            <footer className='mt-auto border-t border-border'>
+                <div className='mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-6 text-sm text-muted-foreground'>
                     <span>GApe – Get A Page Easily</span>
                     <a
                         href='https://github.com/James-Leste/GApe'
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='underline-offset-4 hover:text-customeText2 hover:underline'
+                        className='underline-offset-4 hover:text-foreground hover:underline'
                     >
                         Source on GitHub
                     </a>

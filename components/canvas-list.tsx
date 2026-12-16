@@ -48,7 +48,7 @@ export function CanvasList({ canvases }: { canvases: Canvas[] }) {
                       <Share2 className="h-4 w-4" />
                     </Button>
                   </Link>
-                  <Button variant="destructive" size="icon" className="bg-red-600 hover:bg-red-700" onClick={() => handleDelete(canvas.id)}>
+                  <Button variant="destructive" size="icon" onClick={() => handleDelete(canvas.id)}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>

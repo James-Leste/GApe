@@ -110,7 +110,7 @@
 //                     Show BlockMap
 //                 </Button>
 //             </div>
-//             <div className='border-solid border-2 border-black w-fit'>
+//             <div className='border-solid border-2 border-border w-fit'>
 //                 <h1>Canvas</h1>
 //                 {canvas?.map((canvas) => (
 //                     <div key={canvas.id} className='m-5'>
@@ -234,7 +234,7 @@
 //                     </div>
 //                 ))}
 //             </div>
-//             <div className='border-solid border-2 border-black w-fit'>
+//             <div className='border-solid border-2 border-border w-fit'>
 //                 <h1>Available Templates</h1>
 //                 <RadioGroup defaultValue='comfortable'>
 //                     {templates.map((template) => (

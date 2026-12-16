@@ -125,7 +125,7 @@ const StyledList = styled.div<StyledListProps>`
     gap: 0.5rem;
     border-radius: 0.375rem;
     background-color: ${(props) =>
-        props.isDraggingOver ? 'rgb(237 225 209)' : 'inherit'};
+        props.isDraggingOver ? 'hsl(var(--primary) / 0.08)' : 'inherit'};
     height: 100%;
     width: 24rem;
 `
@@ -826,9 +826,9 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     }
 
     return (
-        <div className='flex flex-col min-h-full justify-center items-center bg-customeBG1'>
+        <div className='flex flex-col min-h-full justify-center items-center bg-background'>
             <div className='p-2 w-[812px]'>
-                <Alert className=' hover:bg-white border-customeBorder'>
+                <Alert className=' hover:bg-paper border-border'>
                     <Terminal className='h-4 w-4' />
                     <AlertTitle>Heads up!</AlertTitle>
                     <AlertDescription>
@@ -851,7 +851,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
                 <Label></Label>
             </div>
-            <div className='bg-white p-4 border-2 border-customeBorder rounded-lg'>
+            <div className='bg-paper p-4 border-2 border-border rounded-lg'>
                 {Object.keys(columns).length === 0 ? (
                     <div className='flex gap-3 '>
                         <div className='flex flex-col gap-2'>
@@ -889,7 +889,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
             {/* 
 
-            <div className='col-span-1 bg-red-20 flex flex-col'>
+            <div className='col-span-1 flex flex-col'>
                 <div>Choose your block</div>
 
                 <div>Make changes to your profile here.</div>
