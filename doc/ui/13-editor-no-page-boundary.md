@@ -7,7 +7,7 @@
 | Area | Canvas editor |
 | Owner | — |
 | Depends on | — |
-| Related | [14](14-blocks-truncate-text-silently.md), [40](40-print-output-unpolished.md), [70](70-editor-page-scrolls-as-a-whole.md) |
+| Related | [14](14-blocks-truncate-text-silently.md), [40](40-print-output-unpolished.md), [70](70-editor-page-scrolls-as-a-whole.md), [75](75-editor-page-top-edge-invisible.md) |
 | Files | `app/canvas/mixed-size-lists.tsx` |
 | Updated | 2026-12-16 |
 
