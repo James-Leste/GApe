@@ -1103,7 +1103,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                 ) : null}
                 <div
                     ref={sheetRef}
-                    className='relative mx-auto mb-4 min-h-[297mm] w-[210mm] bg-paper p-2 shadow-md ring-1 ring-border print:mb-0 print:min-h-0 print:w-full print:shadow-none print:ring-0'
+                    className='relative mx-auto mb-4 mt-7 min-h-[297mm] w-[210mm] bg-paper p-2 shadow-md ring-1 ring-border print:my-0 print:min-h-0 print:w-full print:shadow-none print:ring-0'
                 >
                     <DragDropContext onDragEnd={onDragEnd}>
                         {Object.keys(columns).length != 0 ? (
@@ -1118,6 +1118,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                             </Parent>
                         ) : null}
                     </DragDropContext>
+                    <PageStartMarker />
                     <PageEndMarker overflowing={showOverflow} />
                     {canvasEmpty ? <EmptyCanvasHint /> : null}
                     {canvasFailed ? (
@@ -1204,6 +1205,19 @@ type LoadStatus = 'loading' | 'ready' | 'error'
 
 // A4 height at 96 CSS px per inch; must match the 297mm used in the sheet classes.
 const PAGE_HEIGHT_PX = (297 / 25.4) * 96
+
+function PageStartMarker() {
+    return (
+        <div
+            aria-hidden
+            className='pointer-events-none absolute inset-x-0 top-0 z-10 border-t-2 border-dashed border-primary/60 print:hidden'
+        >
+            <span className='absolute bottom-full right-2 rounded-t bg-primary px-1.5 py-0.5 text-xs font-medium text-primary-foreground'>
+                Start of page 1
+            </span>
+        </div>
+    )
+}
 
 function PageEndMarker({ overflowing }: { overflowing: boolean }) {
     return (
