@@ -15,7 +15,7 @@ export function PublicationBlock_L({
     return (
         <div
             onClick={onClick}
-            className='flex flex-col  py-2 pr-2 pl-3  w-96 h-[236px] overflow-hidden bg-white border-slate-300 border rounded-lg hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder'
+            className='flex flex-col  py-2 pr-2 pl-3  w-96 h-[236px] overflow-hidden bg-white border-slate-300 border rounded-lg hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder cursor-pointer'
         >
             <div className='flex shrink-0 gap-3.5 items-center w-full'>
                 <div className='flex w-full gap-2 items-center text-xs font-medium leading-loose whitespace-nowrap'>
@@ -115,7 +115,7 @@ export function PublicationBlock_M({
     return (
         <div
             onClick={onClick}
-            className='flex  flex-col  border-slate-300 border py-2 pr-2 pl-3 w-96 h-[140px] overflow-hidden bg-white rounded-lg hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder'
+            className='flex  flex-col  border-slate-300 border py-2 pr-2 pl-3 w-96 h-[140px] overflow-hidden bg-white rounded-lg hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder cursor-pointer'
         >
             <div className='flex shrink-0 gap-3.5 items-center w-full'>
                 <div className='flex w-full gap-2 items-center text-xs font-medium leading-loose whitespace-nowrap'>

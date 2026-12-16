@@ -67,15 +67,17 @@ export const addBlock = async (
             isBig: isBig,
         })
         .select()
-    // return the added block's id
-    if (data && data.length === 1) {
-        //console.log('id: ' + data[0].id)
-        //console.log('column: ' + data[0].column)
-        await insertBlockLocation(canvas_id, data[0].id, column)
-        return data[0].id
-    } else {
-        console.error('No data returned from insert operation')
+    if (error || !data || data.length !== 1) {
+        console.error('Error adding block:', error)
+        return
     }
+    const blockId: string = data[0].id
+    const placed = await insertBlockLocation(canvas_id, blockId, column)
+    if (!placed) {
+        await supabase.from('blocks').delete().eq('id', blockId)
+        return
+    }
+    return blockId
 }
 
 //done
@@ -91,7 +93,7 @@ export const insertBlockLocation = async (
         .eq('column', column)
     if (error) {
         console.error('Error fetching blockMap:', error)
-        return
+        return false
     }
 
     if (data && data.length > 0) {
@@ -100,23 +102,34 @@ export const insertBlockLocation = async (
         const current_list: string[] = data[0].blocks
         console.log(current_list)
         current_list.push(block_id)
-        await supabase
+        const { error: updateError } = await supabase
             .from('blockColumn')
             .update({
                 blocks: current_list,
             })
             .eq('canvas_id', canvas_id)
             .eq('column', column)
+        if (updateError) {
+            console.error('Error updating blockColumn:', updateError)
+            return false
+        }
     } else {
         const list: string[] = []
         list.push(block_id)
         //console.log('I am inserting' + block_id + 'into column' + column)
-        await supabase.from('blockColumn').insert({
-            column: column,
-            blocks: list,
-            canvas_id: canvas_id,
-        })
+        const { error: insertError } = await supabase
+            .from('blockColumn')
+            .insert({
+                column: column,
+                blocks: list,
+                canvas_id: canvas_id,
+            })
+        if (insertError) {
+            console.error('Error inserting blockColumn:', insertError)
+            return false
+        }
     }
+    return true
 }
 
 //done

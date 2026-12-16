@@ -2,6 +2,7 @@
 import { Globe, Twitter, Github, Phone, Mail } from 'lucide-react'
 import { ProfileCardProps } from './types'
 import { FillText } from './fill-text'
+import { BlockLink } from './block-link'
 
 const fallbackPhoto =
     'https://btqhdgynogcvqgbwwste.supabase.co/storage/v1/object/public/GApe_public/block_user_assets/0.8377113559874916.png'
@@ -55,9 +56,13 @@ export function InfoBlock_L({
                 <div className='flex h-36 min-w-0 flex-1 flex-col gap-1'>
                     <div className='text-xl font-semibold flex min-w-0 items-center gap-1'>
                         <span className='truncate'>{blockData.name}</span>
-                        <a className='shrink-0 text-sm' href={blockData.url}>
-                            <Globe className='w-4' />
-                        </a>
+                        <BlockLink
+                            href={blockData.url}
+                            label='Open website'
+                            className='shrink-0 text-sm'
+                        >
+                            <Globe className='w-4' aria-hidden />
+                        </BlockLink>
                     </div>
                     <FillText textClassName='text-sm'>
                         {blockData.description}
@@ -105,9 +110,13 @@ export function InfoBlock_M({
                 <div className='flex min-w-0 flex-1 flex-col'>
                     <div className='text-black text-xl font-semibold flex min-w-0 gap-1 items-center'>
                         <span className='truncate'>{blockData.name}</span>
-                        <a className='shrink-0 text-sm' href={blockData.url}>
-                            <Globe className='w-4' />
-                        </a>
+                        <BlockLink
+                            href={blockData.url}
+                            label='Open website'
+                            className='shrink-0 text-sm'
+                        >
+                            <Globe className='w-4' aria-hidden />
+                        </BlockLink>
                     </div>
                     <FillText textClassName='text-sm'>
                         {blockData.description}

@@ -4,7 +4,7 @@ import * as React from 'react'
 import { ProjectCardProps } from './types'
 import { FillText } from './fill-text'
 import { Link2 } from 'lucide-react'
-import Link from 'next/link'
+import { BlockLink } from './block-link'
 
 export function ProjectBlock_L({
     onClick,
@@ -26,16 +26,20 @@ export function ProjectBlock_L({
     return (
         <div
             onClick={onClick}
-            className='flex w-96 h-[236px] flex-col gap-2 p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder'
+            className='flex w-96 h-[236px] flex-col gap-2 p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder cursor-pointer'
         >
             <div className='shrink-0'>
                 <div className='flex min-w-0 items-center gap-2'>
                     <div className='truncate text-xl font-semibold'>
                         {project}
                     </div>
-                    <Link href={Heyperlink} className='shrink-0'>
-                        <Link2 />
-                    </Link>
+                    <BlockLink
+                        href={Heyperlink}
+                        label='Open project link'
+                        className='shrink-0'
+                    >
+                        <Link2 aria-hidden />
+                    </BlockLink>
                 </div>
 
                 <div className='flex gap-1 justify-between items-center w-full'>
@@ -132,16 +136,20 @@ export function ProjectBlock_M({
     return (
         <div
             onClick={onClick}
-            className='flex  flex-col  w-96 h-[140px] gap-1 p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder'
+            className='flex  flex-col  w-96 h-[140px] gap-1 p-2 overflow-hidden bg-white rounded-lg border border-solid border-slate-300 hover:border-customeBorder hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-customeBorder cursor-pointer'
         >
             <div className='flex shrink-0 flex-col gap-0'>
                 <div className='flex min-w-0 items-center gap-2'>
                     <div className='truncate text-lg font-semibold'>
                         {project}
                     </div>
-                    <Link href={Heyperlink} className='shrink-0'>
-                        <Link2 />
-                    </Link>
+                    <BlockLink
+                        href={Heyperlink}
+                        label='Open project link'
+                        className='shrink-0'
+                    >
+                        <Link2 aria-hidden />
+                    </BlockLink>
                 </div>
 
                 <div className='flex gap-2 justify-between items-center w-full'>

@@ -1,7 +1,7 @@
 /** @format */
 'use client'
 import styled from '@emotion/styled'
-import React, { ReactNode, useEffect, useState } from 'react'
+import React, { ReactNode, useEffect, useRef, useState } from 'react'
 import { useMemo } from 'react'
 import { DragDropContext, Draggable, Droppable } from '@hello-pangea/dnd'
 import type { DropResult } from '@hello-pangea/dnd'
@@ -10,6 +10,7 @@ import { reorderQuoteMap } from './scripts/reorder'
 import { Button } from '@/components/ui/button'
 import { createClient } from '@/utils/supabase/client'
 import { User } from '@supabase/supabase-js'
+import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
 import {
     addBlock,
@@ -31,6 +32,13 @@ import {
     ExperienceCardProps,
     EducationCardProps,
 } from '@/types/dbtypes'
+import {
+    CircleAlert,
+    GripVertical,
+    MousePointerClick,
+    RotateCw,
+    TriangleAlert,
+} from 'lucide-react'
 
 import {
     EduBlock_L,
@@ -76,6 +84,7 @@ const Parent = styled.div`
 `
 
 const StyledItem = styled.div`
+    position: relative;
     user-select: none;
     width: fit-content;
     height: fit-content;
@@ -87,13 +96,26 @@ const StyledItem = styled.div`
 function Item({ item, index }: { item: ItemType; index: number }) {
     return (
         <Draggable draggableId={item.id} index={index}>
-            {(provided) => (
+            {(provided, snapshot) => (
                 <StyledItem
                     {...provided.draggableProps}
-                    {...provided.dragHandleProps}
                     ref={provided.innerRef}
+                    className='group/item'
                 >
                     {item.component}
+                    {/* Must not be a <button>: @hello-pangea/dnd ignores drags that start on interactive elements. */}
+                    <div
+                        {...provided.dragHandleProps}
+                        aria-label='Drag to move block'
+                        title='Drag to move block'
+                        className={`absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-md border border-slate-300 bg-white/90 text-slate-500 shadow-sm transition-opacity hover:text-slate-900 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-customeBorder group-hover/item:opacity-100 [@media(hover:none)]:opacity-100 print:hidden ${
+                            snapshot.isDragging
+                                ? 'cursor-grabbing opacity-100'
+                                : 'cursor-grab opacity-0 active:cursor-grabbing'
+                        }`}
+                    >
+                        <GripVertical className='h-4 w-4' aria-hidden />
+                    </div>
                 </StyledItem>
             )}
         </Draggable>
@@ -149,6 +171,11 @@ const supabase = createClient()
 export default function App({ canvas_id }: { canvas_id: string }) {
     const [user, setUser] = useState<User | null>(null)
     const [error, setError] = useState<Error | null>(null)
+    const [userAttempt, setUserAttempt] = useState<number>(0)
+    const [canvasStatus, setCanvasStatus] = useState<LoadStatus>('loading')
+    const [templateStatus, setTemplateStatus] = useState<LoadStatus>('loading')
+    const [pageOverflow, setPageOverflow] = useState<boolean>(false)
+    const sheetRef = useRef<HTMLDivElement>(null)
     const [blocks, setBlocks] = useState<BlockMap>(new Map())
     const [templates, setTemplates] = useState<ItemType[]>([])
     const [columns, setColumns] = useState<ItemMap>({})
@@ -164,30 +191,63 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     useEffect(() => {
         const getUser = () => {
             supabase.auth.getUser().then(({ data, error }) => {
-                if (error) {
-                    setError(error)
+                if (error || !data.user) {
+                    setError(error ?? new Error('Not signed in'))
+                    setTemplateStatus('error')
                 } else {
                     setUser(data.user)
                 }
             })
         }
         getUser()
-    }, [])
+    }, [userAttempt])
 
     useEffect(() => {
         if (user) {
-            showTemplates()
+            loadTemplates()
         }
     }, [user])
 
     useEffect(() => {
         showBlock(canvas_id)
-        initMap(canvas_id)
+        loadCanvas()
     }, [])
+
+    useEffect(() => {
+        const sheet = sheetRef.current
+        if (!sheet) return
+        const observer = new ResizeObserver(() => {
+            setPageOverflow(
+                sheet.getBoundingClientRect().height > PAGE_HEIGHT_PX + 0.5
+            )
+        })
+        observer.observe(sheet)
+        return () => observer.disconnect()
+    }, [])
+
+    const retryUser = () => {
+        setError(null)
+        setTemplateStatus('loading')
+        setUserAttempt((attempt) => attempt + 1)
+    }
+
+    const loadCanvas = () => {
+        setCanvasStatus('loading')
+        initMap(canvas_id).catch(() => setCanvasStatus('error'))
+    }
+
+    const retryCanvas = () => {
+        if (!user) retryUser()
+        loadCanvas()
+    }
 
     //load block from database to local state
     const initMap = async (canvas_id: string) => {
         const data = await getBlockMap(canvas_id)
+        if (!data?.length) {
+            setCanvasStatus('error')
+            return
+        }
         if (data) {
             // list1: first column
             // list2: second column
@@ -472,12 +532,17 @@ export default function App({ canvas_id }: { canvas_id: string }) {
             ])
             console.log(columns)
             setColumns(columns)
+            setCanvasStatus('ready')
         }
     }
 
     // todo add on click functions to each block
     const showTemplates = async () => {
         const dbtemplates = await getTemplates()
+        if (!dbtemplates) {
+            setTemplateStatus('error')
+            return
+        }
         //console.log(dbtemplates)
         if (dbtemplates && user) {
             //setTemplates(templates)
@@ -696,6 +761,20 @@ export default function App({ canvas_id }: { canvas_id: string }) {
             })
             console.log(initTemplates)
             setTemplates(initTemplates)
+            setTemplateStatus('ready')
+        }
+    }
+
+    const loadTemplates = () => {
+        setTemplateStatus('loading')
+        showTemplates().catch(() => setTemplateStatus('error'))
+    }
+
+    const retryTemplates = () => {
+        if (user) {
+            loadTemplates()
+        } else {
+            retryUser()
         }
     }
 
@@ -714,32 +793,77 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     //     setColumns(newColumn)
     // }
 
-    const getShortestColumn = (columns: ItemMap) => {
-        let minLength = Infinity
-        let counter = 0
-        let shortestColumnIndex = 0
-        for (const column in columns) {
-            if (columns[column].length < minLength) {
-                minLength = columns[column].length
+    // The template onClick handlers are created once in showTemplates, so
+    // anything addBlockState reads must come from refs or the DOM, not state.
+    const [isAddingBlock, setIsAddingBlock] = useState<boolean>(false)
+    const addingBlockRef = useRef<boolean>(false)
+    const columnsRef = useRef<ItemMap>(columns)
+    columnsRef.current = columns
 
-                shortestColumnIndex = counter
-            }
-            counter++
+    // Index in `columns` key order, which is also the DB column number.
+    const getShortestColumn = (columns: ItemMap) => {
+        const keys = Object.keys(columns)
+        if (keys.length === 0) {
+            return 0
         }
-        return shortestColumnIndex
+        const heights = keys.map((key) => {
+            const items = document
+                .querySelector(`[data-rfd-droppable-id="${CSS.escape(key)}"]`)
+                ?.querySelectorAll('[data-rfd-draggable-id]')
+            if (!items || items.length !== columns[key].length) {
+                return null
+            }
+            if (items.length === 0) {
+                return 0
+            }
+            return (
+                items[items.length - 1].getBoundingClientRect().bottom -
+                items[0].getBoundingClientRect().top
+            )
+        })
+        const sizes = heights.every((height) => height !== null)
+            ? (heights as number[])
+            : keys.map((key) => columns[key].length)
+        return sizes.indexOf(Math.min(...sizes))
     }
 
-    //decrapated
-    const addItem = (item: ItemType) => {
-        if (Object.keys(columns).length === 0) {
-            console.log('no columns available')
-        } else {
-            const leastIndex = getShortestColumn(columns)
-            setColumns((prevColumns) => ({
-                ...prevColumns,
-                [leastIndex]: [...(prevColumns[leastIndex] || []), item],
-            }))
+    const revealBlock = (block_id: string) => {
+        const selector = `[data-rfd-draggable-id="${CSS.escape(block_id)}"]`
+        const deadline = performance.now() + 3000
+        const reveal = () => {
+            const element = document.querySelector<HTMLElement>(selector)
+            if (!element) {
+                if (performance.now() < deadline) {
+                    requestAnimationFrame(reveal)
+                }
+                return
+            }
+            const reduceMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches
+            element.scrollIntoView({
+                block: 'nearest',
+                behavior: reduceMotion ? 'auto' : 'smooth',
+            })
+            element.animate(
+                [
+                    {
+                        borderRadius: '0.5rem',
+                        boxShadow: '0 0 0 0 rgba(166, 153, 134, 0)',
+                    },
+                    {
+                        borderRadius: '0.5rem',
+                        boxShadow: '0 0 0 4px rgba(166, 153, 134, 0.9)',
+                    },
+                    {
+                        borderRadius: '0.5rem',
+                        boxShadow: '0 0 0 0 rgba(166, 153, 134, 0)',
+                    },
+                ],
+                { duration: 900, iterations: 2, easing: 'ease-in-out' }
+            )
         }
+        requestAnimationFrame(reveal)
     }
 
     const addBlockState = async (
@@ -750,16 +874,37 @@ export default function App({ canvas_id }: { canvas_id: string }) {
         template_name: string,
         isBig: boolean
     ) => {
-        await addBlock(
-            canvas_id,
-            user_id,
-            template_id,
-            content,
-            0,
-            template_name,
-            isBig
-        )
-        await initMap(canvas_id)
+        if (addingBlockRef.current) {
+            return
+        }
+        addingBlockRef.current = true
+        setIsAddingBlock(true)
+        const toastId = toast.loading('Adding block…')
+        try {
+            const newBlockId = await addBlock(
+                canvas_id,
+                user_id,
+                template_id,
+                content,
+                getShortestColumn(columnsRef.current),
+                template_name,
+                isBig
+            )
+            if (!newBlockId) {
+                throw new Error('Block was not saved')
+            }
+            await initMap(canvas_id)
+            toast.success('Block added', { id: toastId })
+            revealBlock(newBlockId)
+        } catch (error) {
+            console.error('Error adding block:', error)
+            toast.error('Could not add the block. Please try again.', {
+                id: toastId,
+            })
+        } finally {
+            addingBlockRef.current = false
+            setIsAddingBlock(false)
+        }
     }
 
     async function onDragEnd(result: DropResult) {
@@ -817,6 +962,14 @@ export default function App({ canvas_id }: { canvas_id: string }) {
         deleteBlock(canvas_id, block_id, column_number)
         await initMap(canvas_id)
     }
+
+    const canvasFailed = canvasStatus === 'error' || error !== null
+    const canvasReady = canvasStatus === 'ready' && !canvasFailed
+    const canvasEmpty =
+        canvasReady &&
+        ordered.length > 0 &&
+        ordered.every((key) => columns[key].length === 0)
+    const showOverflow = canvasReady && pageOverflow
 
     return (
         <div className='flex h-full gap-2 overflow-hidden bg-customeBG1 p-4 print:block print:h-auto print:overflow-visible print:bg-white print:p-0'>
@@ -938,7 +1091,20 @@ export default function App({ canvas_id }: { canvas_id: string }) {
             </Sheet>
 
             <div className='min-w-0 flex-1 overflow-auto print:overflow-visible'>
-                <div className='mx-auto w-fit bg-white min-w-[48rem] min-h-full p-2  border-2 border-customeBorder rounded-md print:w-full print:min-w-0 print:rounded-none print:border-0 print:p-0'>
+                {showOverflow ? (
+                    <div
+                        role='status'
+                        className='sticky left-0 top-0 z-20 mb-2 flex items-center gap-2 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 shadow-sm print:hidden'
+                    >
+                        <TriangleAlert className='size-4 shrink-0' />
+                        Content runs past one page. Move or remove the blocks
+                        below the dashed line to fit it on one page.
+                    </div>
+                ) : null}
+                <div
+                    ref={sheetRef}
+                    className='relative mx-auto mb-4 min-h-[297mm] w-[210mm] bg-white p-2 shadow-md ring-1 ring-customeBorder print:mb-0 print:min-h-0 print:w-full print:shadow-none print:ring-0'
+                >
                     <DragDropContext onDragEnd={onDragEnd}>
                         {Object.keys(columns).length != 0 ? (
                             <Parent className=''>
@@ -952,20 +1118,44 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                             </Parent>
                         ) : null}
                     </DragDropContext>
+                    <PageEndMarker overflowing={showOverflow} />
+                    {canvasEmpty ? <EmptyCanvasHint /> : null}
+                    {canvasFailed ? (
+                        <CanvasError onRetry={retryCanvas} />
+                    ) : canvasStatus === 'loading' ? (
+                        <CanvasSkeleton />
+                    ) : null}
                 </div>
             </div>
             <div className='shrink-0 bg-customeBG2 py-2 border-2 rounded-md border-customeBorder overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] print:hidden'>
-                <div className='box-content flex w-96 flex-col gap-1 overflow-x-clip px-2'>
+                <div
+                    aria-busy={isAddingBlock}
+                    className={`box-content flex w-96 flex-col gap-1 overflow-x-clip px-2 transition-opacity ${isAddingBlock ? 'pointer-events-none opacity-60' : ''}`}
+                >
                     <p className='font-medium text-center py-2 text-customeText2'>
                         Click on the component that you would like to use.
                     </p>
 
-                    {templates.length === 0 ? (
-                        <div>
-                            <Label>
-                                No templates to choose from? Try refresh
-                            </Label>
+                    {templateStatus === 'loading' ? (
+                        <PickerSkeleton />
+                    ) : templateStatus === 'error' ? (
+                        <div
+                            role='alert'
+                            className='flex flex-col items-center gap-3 px-4 py-8 text-center'
+                        >
+                            <CircleAlert className='size-6 text-red-600' />
+                            <p className='text-sm text-customeText2'>
+                                Couldn&apos;t load the block types.
+                            </p>
+                            <Button variant='outline' onClick={retryTemplates}>
+                                <RotateCw className='mr-2 size-4' />
+                                Retry
+                            </Button>
                         </div>
+                    ) : templates.length === 0 ? (
+                        <p className='px-4 py-8 text-center text-sm text-muted-foreground'>
+                            No block types available
+                        </p>
                     ) : (
                         templates.map((selection) => (
                             <div key={selection.id}>{selection.component}</div>
@@ -1006,6 +1196,121 @@ export default function App({ canvas_id }: { canvas_id: string }) {
             </div> */}
 
             {/* <div className='flex-shrink-0 flex-grow bg-gray-200'></div> */}
+        </div>
+    )
+}
+
+type LoadStatus = 'loading' | 'ready' | 'error'
+
+// A4 height at 96 CSS px per inch; must match the 297mm used in the sheet classes.
+const PAGE_HEIGHT_PX = (297 / 25.4) * 96
+
+function PageEndMarker({ overflowing }: { overflowing: boolean }) {
+    return (
+        <>
+            <div
+                aria-hidden
+                className={`pointer-events-none absolute inset-x-0 top-[calc(297mm_-_2px)] z-10 border-t-2 border-dashed print:hidden ${
+                    overflowing ? 'border-red-500' : 'border-customeBorder/70'
+                }`}
+            >
+                <span
+                    className={`absolute bottom-full right-2 rounded-t px-1.5 py-0.5 text-xs font-medium text-white ${
+                        overflowing ? 'bg-red-500' : 'bg-customeBorder'
+                    }`}
+                >
+                    End of page 1
+                </span>
+            </div>
+            {overflowing ? (
+                <div
+                    aria-hidden
+                    className='pointer-events-none absolute inset-x-0 bottom-0 top-[297mm] z-10 bg-red-500/5 [background-image:repeating-linear-gradient(-45deg,rgb(239_68_68/0.15)_0_8px,transparent_8px_16px)] print:hidden'
+                />
+            ) : null}
+        </>
+    )
+}
+
+function EmptyCanvasHint() {
+    return (
+        <div className='pointer-events-none absolute inset-x-0 top-0 flex justify-center px-8 pt-40 print:hidden'>
+            <div className='flex max-w-sm flex-col items-center gap-2 rounded-lg border-2 border-dashed border-customeBorder/60 bg-white px-8 py-10 text-center'>
+                <MousePointerClick className='size-8 text-customeBorder' />
+                <p className='font-medium text-customeText2'>
+                    Add your first block from the panel on the right
+                </p>
+                <p className='text-sm text-muted-foreground'>
+                    Click a block to place it on the page, then drag blocks to
+                    arrange them.
+                </p>
+            </div>
+        </div>
+    )
+}
+
+function CanvasError({ onRetry }: { onRetry: () => void }) {
+    return (
+        <div className='absolute inset-0 z-10 flex justify-center bg-white px-8 pt-40 print:hidden'>
+            <div
+                role='alert'
+                className='flex max-w-sm flex-col items-center gap-3 text-center'
+            >
+                <CircleAlert className='size-8 text-red-600' />
+                <p className='font-medium text-customeText2'>
+                    We couldn&apos;t load this canvas
+                </p>
+                <p className='text-sm text-muted-foreground'>
+                    Check your connection and try again.
+                </p>
+                <Button onClick={onRetry}>
+                    <RotateCw className='mr-2 size-4' />
+                    Retry
+                </Button>
+            </div>
+        </div>
+    )
+}
+
+function CanvasSkeleton() {
+    const columns = [
+        ['h-[236px]', 'h-[140px]'],
+        ['h-[140px]', 'h-[236px]'],
+    ]
+    return (
+        <div
+            role='status'
+            aria-label='Loading canvas'
+            className='absolute inset-0 z-10 flex justify-center gap-2 bg-white p-2 print:hidden'
+        >
+            {columns.map((heights, column) => (
+                <div key={column} className='flex w-96 flex-col gap-2'>
+                    {heights.map((height, index) => (
+                        <div
+                            key={index}
+                            className={`${height} animate-pulse rounded-lg bg-slate-100`}
+                        />
+                    ))}
+                </div>
+            ))}
+        </div>
+    )
+}
+
+function PickerSkeleton() {
+    const heights = ['h-[236px]', 'h-[140px]', 'h-[236px]', 'h-[140px]']
+    return (
+        <div
+            role='status'
+            aria-label='Loading block types'
+            className='flex flex-col gap-1'
+        >
+            {heights.map((height, index) => (
+                <div
+                    key={index}
+                    className={`${height} w-96 animate-pulse rounded-lg bg-white/60`}
+                />
+            ))}
         </div>
     )
 }
