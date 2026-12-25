@@ -63,6 +63,10 @@ import {
     InfoBlock_M,
 } from '@/components/blocks/v2/profile/info-block'
 import {
+    BlockField,
+    getBlockFields,
+} from '@/components/blocks/v2/profile/fields'
+import {
     Sheet,
     SheetClose,
     SheetContent,
@@ -169,7 +173,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     const [columns, setColumns] = useState<ItemMap>({})
     const ordered = useMemo(() => Object.keys(columns), [columns])
     const [isEditsheetOpen, setIsEditsheetOpen] = useState<boolean>(false)
-    const [selectedTemplate, setSelectedTemplate] = useState<string[]>([])
+    const [selectedFields, setSelectedFields] = useState<BlockField[]>([])
     const [selectedContent, setSelectedContent] = useState<Record<string, any>>(
         {}
     )
@@ -273,8 +277,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <InfoBlock_L
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -296,8 +303,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <InfoBlock_M
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -321,8 +331,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <EduBlock_L
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -343,8 +356,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <EduBlock_M
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -370,8 +386,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <WorkBlock_L
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -392,8 +411,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <WorkBlock_M
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -419,8 +441,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <ProjectBlock_L
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -441,8 +466,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <ProjectBlock_M
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -468,8 +496,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <PublicationBlock_L
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -490,8 +521,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             component: (
                                                 <PublicationBlock_M
                                                     onClick={() => {
-                                                        setSelectedTemplate(
-                                                            Object.keys(content)
+                                                        setSelectedFields(
+                                                            getBlockFields(
+                                                                block.template_name,
+                                                                content
+                                                            )
                                                         )
                                                         setSelectedContent(
                                                             content
@@ -1005,25 +1039,25 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                             await initMap(canvas_id)
                         }}
                     >
-                        {selectedTemplate.map((template_id) => {
-                            if (template_id.toLocaleLowerCase() === 'tags') {
-                                //console.log(selectedContent[template_id])
+                        {selectedFields.map((field) => {
+                            if (field.type === 'tags') {
                                 return (
                                     <div
                                         className='grid grid-cols-6 items-center gap-1'
-                                        key={template_id}
+                                        key={field.key}
                                     >
                                         <Label
-                                            htmlFor={template_id}
+                                            htmlFor={field.key}
                                             className='overflow-hidden col-span-2'
                                         >
-                                            {template_id.toUpperCase()}
+                                            {field.label}
                                         </Label>
                                         <TagInput
-                                            name={template_id}
+                                            name={field.key}
                                             style={{
                                                 gridColumn: 'span 4',
                                             }}
+                                            placeholder={field.placeholder}
                                             defaultValue={tags}
                                         />
                                     </div>
@@ -1031,25 +1065,26 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                             } else {
                                 const content: string = (
                                     selectedContent as Record<string, any>
-                                )?.[template_id]
+                                )?.[field.key]
 
                                 return (
                                     <div
                                         className='grid grid-cols-6 items-center gap-1'
-                                        key={template_id}
+                                        key={field.key}
                                     >
                                         <Label
-                                            htmlFor={template_id}
+                                            htmlFor={field.key}
                                             className='overflow-hidden col-span-2'
                                         >
-                                            {template_id.toUpperCase()}
+                                            {field.label}
                                         </Label>
                                         <Input
                                             required
-                                            id={template_id}
+                                            id={field.key}
                                             className='col-span-4 bg-paper'
                                             type='text'
-                                            name={template_id}
+                                            name={field.key}
+                                            placeholder={field.placeholder}
                                             defaultValue={content}
                                         />
                                     </div>
