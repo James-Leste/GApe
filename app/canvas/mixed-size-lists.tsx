@@ -66,6 +66,7 @@ import {
     BlockField,
     getBlockFields,
 } from '@/components/blocks/v2/profile/fields'
+import { FieldInput } from '@/components/blocks/v2/profile/field-input'
 import {
     Sheet,
     SheetClose,
@@ -75,7 +76,6 @@ import {
     SheetHeader,
     SheetTitle,
 } from '@/components/ui/sheet'
-import { Input } from '@/components/ui/input'
 import { TagInput } from 'rsuite'
 
 import 'rsuite/TagInput/styles/index.css'
@@ -1070,25 +1070,22 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
                                 return (
                                     <div
-                                        className='grid grid-cols-6 items-center gap-1'
+                                        className='grid grid-cols-6 items-start gap-1'
                                         key={field.key}
                                     >
                                         <Label
                                             htmlFor={field.key}
-                                            className='overflow-hidden col-span-2'
+                                            className='overflow-hidden col-span-2 py-3'
                                         >
                                             {field.label}
                                             {field.required ? (
                                                 <RequiredMark />
                                             ) : null}
                                         </Label>
-                                        <Input
+                                        <FieldInput
                                             required={field.required}
-                                            id={field.key}
-                                            className='col-span-4 bg-paper'
-                                            type='text'
-                                            name={field.key}
-                                            placeholder={field.placeholder}
+                                            field={field}
+                                            className='col-span-4'
                                             defaultValue={content}
                                         />
                                     </div>

@@ -25,6 +25,8 @@ export interface BlockField<Key extends string = string> {
     type: FieldInputType
     required: boolean
     placeholder?: string
+    /** Characters that fit in the large block before the card shows "…". */
+    softLimit?: number
 }
 
 type FieldsOf<Props> = BlockField<Extract<keyof Props, string>>[]
@@ -75,6 +77,7 @@ export const blockFields: {
             type: 'textarea',
             required: false,
             placeholder: 'A short summary of who you are and what you do',
+            softLimit: 130,
         },
         {
             key: 'tags',
@@ -196,6 +199,7 @@ export const blockFields: {
             type: 'textarea',
             required: false,
             placeholder: 'Courses, thesis, achievements',
+            softLimit: 170,
         },
     ],
     Work: [
@@ -247,6 +251,7 @@ export const blockFields: {
             type: 'textarea',
             required: false,
             placeholder: 'What you did and achieved',
+            softLimit: 160,
         },
     ],
     Project: [
@@ -312,6 +317,7 @@ export const blockFields: {
             type: 'textarea',
             required: false,
             placeholder: 'What the project does and what you built',
+            softLimit: 130,
         },
     ],
     Publication: [
@@ -356,6 +362,7 @@ export const blockFields: {
             type: 'textarea',
             required: false,
             placeholder: 'A short summary of the work',
+            softLimit: 250,
         },
     ],
 }
