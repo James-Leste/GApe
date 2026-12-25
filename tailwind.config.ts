@@ -12,6 +12,9 @@ const config: Config = {
     ],
     theme: {
         extend: {
+            width: {
+                'canvas-block': 'var(--canvas-block-width)',
+            },
             fontFamily: {
                 sans: ['var(--font-geist-sans)', ...defaultTheme.fontFamily.sans],
                 mono: ['var(--font-geist-mono)', ...defaultTheme.fontFamily.mono],

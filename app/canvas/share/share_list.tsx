@@ -75,13 +75,6 @@ import { TagInput } from 'rsuite'
 
 import 'rsuite/TagInput/styles/index.css'
 
-const Parent = styled.div`
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 0.5rem;
-`
-
 const StyledItem = styled.div`
     user-select: none;
     width: fit-content;
@@ -107,12 +100,6 @@ function Item({ item, index }: { item: ItemType; index: number }) {
     )
 }
 
-const ListContainer = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-`
-
 interface StyledListProps {
     isDraggingOver: boolean
 }
@@ -127,12 +114,12 @@ const StyledList = styled.div<StyledListProps>`
     background-color: ${(props) =>
         props.isDraggingOver ? 'hsl(var(--primary) / 0.08)' : 'inherit'};
     height: 100%;
-    width: 24rem;
+    width: 100%;
 `
 
 function List({ listId, items }: { listId: string; items: ItemType[] }) {
     return (
-        <ListContainer>
+        <div className='flex w-canvas-block shrink-0 flex-col'>
             <Droppable droppableId={listId} direction='vertical'>
                 {(provided, snapshot) => (
                     <StyledList
@@ -147,7 +134,7 @@ function List({ listId, items }: { listId: string; items: ItemType[] }) {
                     </StyledList>
                 )}
             </Droppable>
-        </ListContainer>
+        </div>
     )
 }
 
@@ -826,8 +813,8 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     }
 
     return (
-        <div className='flex flex-col min-h-full justify-center items-center bg-background'>
-            <div className='p-2 w-[812px]'>
+        <div className='flex min-h-full flex-col justify-center overflow-x-auto bg-background print:block print:min-h-0 print:overflow-visible print:bg-paper'>
+            <div className='mx-auto w-full max-w-[var(--canvas-width)] p-[var(--canvas-gutter)] print:hidden'>
                 <Alert className=' hover:bg-paper border-border'>
                     <Terminal className='h-4 w-4' />
                     <AlertTitle>Heads up!</AlertTitle>
@@ -851,21 +838,20 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
                 <Label></Label>
             </div>
-            <div className='bg-paper p-4 border-2 border-border rounded-lg'>
+            <div className='canvas-sheet mx-auto rounded-lg bg-paper ring-2 ring-inset ring-border print:rounded-none print:ring-0'>
                 {Object.keys(columns).length === 0 ? (
-                    <div className='flex gap-3 '>
-                        <div className='flex flex-col gap-2'>
-                            <Skeleton className='h-[236px] w-[384px] rounded-xl' />
-                            <Skeleton className='h-[236px] w-[384px] rounded-xl' />
-                            <Skeleton className='h-[140px] w-[384px] rounded-xl' />
-                            <Skeleton className='h-[236px] w-[384px] rounded-xl' />
+                    <div className='canvas-columns print:hidden'>
+                        <div className='flex w-canvas-block shrink-0 flex-col gap-2'>
+                            <Skeleton className='h-[236px] rounded-xl' />
+                            <Skeleton className='h-[236px] rounded-xl' />
+                            <Skeleton className='h-[140px] rounded-xl' />
+                            <Skeleton className='h-[236px] rounded-xl' />
                         </div>
-                        <div className='flex flex-col gap-2'>
-                            <Skeleton className='h-[236px] w-[384px] rounded-xl' />
-                            <Skeleton className='h-[140px] w-[384px] rounded-xl' />
-                            <Skeleton className='h-[140px] w-[384px] rounded-xl' />
-
-                            <Skeleton className='h-[236px] w-[384px] rounded-xl' />
+                        <div className='flex w-canvas-block shrink-0 flex-col gap-2'>
+                            <Skeleton className='h-[236px] rounded-xl' />
+                            <Skeleton className='h-[140px] rounded-xl' />
+                            <Skeleton className='h-[140px] rounded-xl' />
+                            <Skeleton className='h-[236px] rounded-xl' />
                         </div>
                     </div>
                 ) : (
@@ -874,7 +860,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
                 <DragDropContext onDragEnd={onDragEnd}>
                     {Object.keys(columns).length != 0 ? (
-                        <Parent>
+                        <div className='canvas-columns'>
                             {ordered.map((key: string) => (
                                 <List
                                     listId={key}
@@ -882,7 +868,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                     key={key}
                                 />
                             ))}
-                        </Parent>
+                        </div>
                     ) : null}
                 </DragDropContext>
             </div>

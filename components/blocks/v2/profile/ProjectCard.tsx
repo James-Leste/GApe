@@ -26,7 +26,7 @@ export function ProjectBlock_L({
     return (
         <div
             onClick={onClick}
-            className='flex w-96 h-[236px] flex-col gap-2 p-2 overflow-hidden bg-paper rounded-lg border border-solid border-border hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
+            className='flex w-canvas-block h-[236px] flex-col gap-2 p-2 overflow-hidden bg-paper rounded-lg border border-solid border-border hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
         >
             <div className='shrink-0'>
                 <div className='flex min-w-0 items-center gap-2'>
@@ -136,7 +136,7 @@ export function ProjectBlock_M({
     return (
         <div
             onClick={onClick}
-            className='flex  flex-col  w-96 h-[140px] gap-1 p-2 overflow-hidden bg-paper rounded-lg border border-solid border-border hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
+            className='flex  flex-col  w-canvas-block h-[140px] gap-1 p-2 overflow-hidden bg-paper rounded-lg border border-solid border-border hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
         >
             <div className='flex shrink-0 flex-col gap-0'>
                 <div className='flex min-w-0 items-center gap-2'>
