@@ -1008,6 +1008,9 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                         <SheetTitle>Set values</SheetTitle>
                         <SheetDescription>
                             Customize your block
+                            {selectedFields.some((field) => field.required)
+                                ? '. Fields marked * are required.'
+                                : null}
                         </SheetDescription>
                     </SheetHeader>
                     <form
@@ -1022,13 +1025,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                             ) as Record<string, any>
 
                             // Process the "tags" field
-                            if (
-                                formObject.tags &&
-                                typeof formObject.tags === 'string'
-                            ) {
+                            if (typeof formObject.tags === 'string') {
                                 formObject.tags = formObject.tags
                                     .split(',')
                                     .map((tag: string) => tag.trim())
+                                    .filter((tag: string) => tag)
                             }
 
                             console.log(formObject)
@@ -1077,9 +1078,12 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                             className='overflow-hidden col-span-2'
                                         >
                                             {field.label}
+                                            {field.required ? (
+                                                <RequiredMark />
+                                            ) : null}
                                         </Label>
                                         <Input
-                                            required
+                                            required={field.required}
                                             id={field.key}
                                             className='col-span-4 bg-paper'
                                             type='text'
@@ -1230,6 +1234,15 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 }
 
 type LoadStatus = 'loading' | 'ready' | 'error'
+
+// Screen readers get "required" from the input itself.
+function RequiredMark() {
+    return (
+        <span aria-hidden className='ml-0.5 text-destructive'>
+            *
+        </span>
+    )
+}
 
 function PageStartMarker() {
     return (
