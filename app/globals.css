@@ -18,11 +18,34 @@ html {
     .text-balance {
         text-wrap: balance;
     }
+
+    .canvas-sheet {
+        width: var(--canvas-width);
+        padding: var(--canvas-gutter);
+    }
+
+    .canvas-columns {
+        display: flex;
+        gap: var(--canvas-gutter);
+    }
+}
+
+@media print {
+    .canvas-sheet {
+        /* Lay out the same sheet first, then fit it to the physical A4 width. */
+        zoom: calc(210mm / var(--canvas-width));
+    }
 }
 
 /* Catppuccin Latte (light) and Mocha (dark), as space-separated HSL so Tailwind opacity modifiers work. */
 @layer base {
     :root {
+        --canvas-block-width: 24rem;
+        --canvas-gutter: 0.5rem;
+        /* Two blocks, one column gap, and padding on both edges. */
+        --canvas-width: calc(2 * var(--canvas-block-width) + 3 * var(--canvas-gutter));
+        --canvas-page-height: calc(var(--canvas-width) * 297 / 210);
+
         --background: 220 23.1% 94.9%; /* base */
         --foreground: 233.8 16% 35.5%; /* text */
         --card: 0 0% 100%; /* white; blue text is below 4.5:1 on base */

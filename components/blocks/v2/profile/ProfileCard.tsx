@@ -14,7 +14,7 @@ export function ProfileCard({
     return (
         <div
             onClick={onClick}
-            className='flex flex-col p-2 w-96 h-[140px] bg-paper rounded-lg border border-solid border-border'
+            className='flex flex-col p-2 w-canvas-block h-[140px] bg-paper rounded-lg border border-solid border-border'
         >
             <div className='flex gap-1 items-center self-start text-xl font-semibold text-foreground'>
                 <div className='self-stretch my-auto'>{name}</div>

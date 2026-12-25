@@ -76,13 +76,6 @@ import { TagInput } from 'rsuite'
 
 import 'rsuite/TagInput/styles/index.css'
 
-const Parent = styled.div`
-    display: flex;
-    flex-direction: row;
-    gap: 0.5rem;
-    justify-content: center;
-`
-
 const StyledItem = styled.div`
     position: relative;
     user-select: none;
@@ -122,12 +115,6 @@ function Item({ item, index }: { item: ItemType; index: number }) {
     )
 }
 
-const ListContainer = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-`
-
 interface StyledListProps {
     isDraggingOver: boolean
 }
@@ -142,12 +129,12 @@ const StyledList = styled.div<StyledListProps>`
     background-color: ${(props) =>
         props.isDraggingOver ? 'hsl(var(--primary) / 0.08)' : 'inherit'};
     height: 100%;
-    width: 24rem;
+    width: 100%;
 `
 
 function List({ listId, items }: { listId: string; items: ItemType[] }) {
     return (
-        <ListContainer>
+        <div className='flex w-canvas-block shrink-0 flex-col'>
             <Droppable droppableId={listId} direction='vertical'>
                 {(provided, snapshot) => (
                     <StyledList
@@ -162,7 +149,7 @@ function List({ listId, items }: { listId: string; items: ItemType[] }) {
                     </StyledList>
                 )}
             </Droppable>
-        </ListContainer>
+        </div>
     )
 }
 
@@ -176,6 +163,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     const [templateStatus, setTemplateStatus] = useState<LoadStatus>('loading')
     const [pageOverflow, setPageOverflow] = useState<boolean>(false)
     const sheetRef = useRef<HTMLDivElement>(null)
+    const pageEndRef = useRef<HTMLDivElement>(null)
     const [blocks, setBlocks] = useState<BlockMap>(new Map())
     const [templates, setTemplates] = useState<ItemType[]>([])
     const [columns, setColumns] = useState<ItemMap>({})
@@ -215,13 +203,15 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
     useEffect(() => {
         const sheet = sheetRef.current
-        if (!sheet) return
+        const pageEnd = pageEndRef.current
+        if (!sheet || !pageEnd) return
         const observer = new ResizeObserver(() => {
             setPageOverflow(
-                sheet.getBoundingClientRect().height > PAGE_HEIGHT_PX + 0.5
+                sheet.getBoundingClientRect().bottom >
+                    pageEnd.getBoundingClientRect().bottom + 0.5
             )
         })
-        observer.observe(sheet)
+        observer.observe(sheet, { box: 'border-box' })
         return () => observer.disconnect()
     }, [])
 
@@ -1103,11 +1093,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                 ) : null}
                 <div
                     ref={sheetRef}
-                    className='relative mx-auto mb-4 mt-7 min-h-[297mm] w-[210mm] bg-paper p-2 shadow-md ring-1 ring-border print:my-0 print:min-h-0 print:w-full print:shadow-none print:ring-0'
+                    className='canvas-sheet relative mx-auto mb-4 mt-7 min-h-[var(--canvas-page-height)] bg-paper shadow-md ring-1 ring-border print:my-0 print:min-h-0 print:shadow-none print:ring-0'
                 >
                     <DragDropContext onDragEnd={onDragEnd}>
                         {Object.keys(columns).length != 0 ? (
-                            <Parent className=''>
+                            <div className='canvas-columns'>
                                 {ordered.map((key: string) => (
                                     <List
                                         listId={key}
@@ -1115,11 +1105,14 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                                         key={key}
                                     />
                                 ))}
-                            </Parent>
+                            </div>
                         ) : null}
                     </DragDropContext>
                     <PageStartMarker />
-                    <PageEndMarker overflowing={showOverflow} />
+                    <PageEndMarker
+                        markerRef={pageEndRef}
+                        overflowing={showOverflow}
+                    />
                     {canvasEmpty ? <EmptyCanvasHint /> : null}
                     {canvasFailed ? (
                         <CanvasError onRetry={retryCanvas} />
@@ -1131,7 +1124,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
             <div className='shrink-0 bg-muted py-2 border-2 rounded-md border-border overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] print:hidden'>
                 <div
                     aria-busy={isAddingBlock}
-                    className={`box-content flex w-96 flex-col gap-1 overflow-x-clip px-2 transition-opacity ${isAddingBlock ? 'pointer-events-none opacity-60' : ''}`}
+                    className={`box-content flex w-canvas-block flex-col gap-1 overflow-x-clip px-2 transition-opacity ${isAddingBlock ? 'pointer-events-none opacity-60' : ''}`}
                 >
                     <p className='font-medium text-center py-2 text-foreground'>
                         Click on the component that you would like to use.
@@ -1203,9 +1196,6 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
 type LoadStatus = 'loading' | 'ready' | 'error'
 
-// A4 height at 96 CSS px per inch; must match the 297mm used in the sheet classes.
-const PAGE_HEIGHT_PX = (297 / 25.4) * 96
-
 function PageStartMarker() {
     return (
         <div
@@ -1219,12 +1209,19 @@ function PageStartMarker() {
     )
 }
 
-function PageEndMarker({ overflowing }: { overflowing: boolean }) {
+function PageEndMarker({
+    markerRef,
+    overflowing,
+}: {
+    markerRef: React.Ref<HTMLDivElement>
+    overflowing: boolean
+}) {
     return (
         <>
             <div
+                ref={markerRef}
                 aria-hidden
-                className={`pointer-events-none absolute inset-x-0 top-[calc(297mm_-_2px)] z-10 border-t-2 border-dashed print:hidden ${
+                className={`pointer-events-none absolute inset-x-0 top-[calc(var(--canvas-page-height)_-_2px)] z-10 border-t-2 border-dashed print:hidden ${
                     overflowing ? 'border-destructive' : 'border-primary/60'
                 }`}
             >
@@ -1239,7 +1236,7 @@ function PageEndMarker({ overflowing }: { overflowing: boolean }) {
             {overflowing ? (
                 <div
                     aria-hidden
-                    className='pointer-events-none absolute inset-x-0 bottom-0 top-[297mm] z-10 bg-destructive/5 [background-image:repeating-linear-gradient(-45deg,hsl(var(--destructive)/0.15)_0_8px,transparent_8px_16px)] print:hidden'
+                    className='pointer-events-none absolute inset-x-0 bottom-0 top-[var(--canvas-page-height)] z-10 bg-destructive/5 [background-image:repeating-linear-gradient(-45deg,hsl(var(--destructive)/0.15)_0_8px,transparent_8px_16px)] print:hidden'
                 />
             ) : null}
         </>
@@ -1295,10 +1292,10 @@ function CanvasSkeleton() {
         <div
             role='status'
             aria-label='Loading canvas'
-            className='absolute inset-0 z-10 flex justify-center gap-2 bg-paper p-2 print:hidden'
+            className='canvas-columns absolute inset-0 z-10 bg-paper p-[var(--canvas-gutter)] print:hidden'
         >
             {columns.map((heights, column) => (
-                <div key={column} className='flex w-96 flex-col gap-2'>
+                <div key={column} className='flex w-canvas-block shrink-0 flex-col gap-2'>
                     {heights.map((height, index) => (
                         <div
                             key={index}
@@ -1322,7 +1319,7 @@ function PickerSkeleton() {
             {heights.map((height, index) => (
                 <div
                     key={index}
-                    className={`${height} w-96 animate-pulse rounded-lg bg-background/60`}
+                    className={`${height} w-canvas-block animate-pulse rounded-lg bg-background/60`}
                 />
             ))}
         </div>

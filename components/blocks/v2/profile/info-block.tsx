@@ -42,7 +42,7 @@ export function InfoBlock_L({
     return (
         <div
             onClick={onClick}
-            className='relative group w-96 h-[236px] p-2 bg-paper rounded-lg border border-border flex flex-col gap-2 overflow-hidden hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
+            className='relative group w-canvas-block h-[236px] p-2 bg-paper rounded-lg border border-border flex flex-col gap-2 overflow-hidden hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
         >
             <div className='flex w-full shrink-0 flex-row gap-2 pb-2 border-b'>
                 <img
@@ -96,7 +96,7 @@ export function InfoBlock_M({
     return (
         <div
             onClick={onClick}
-            className='relative group w-96 h-[140px] p-2 bg-paper rounded-lg border border-border flex flex-col overflow-hidden hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
+            className='relative group w-canvas-block h-[140px] p-2 bg-paper rounded-lg border border-border flex flex-col overflow-hidden hover:border-primary hover:shadow-md hover:ring-1 hover:ring-inset hover:ring-primary cursor-pointer'
         >
             <div className='flex min-h-0 w-full flex-1 gap-2'>
                 <img

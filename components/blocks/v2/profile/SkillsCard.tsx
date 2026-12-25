@@ -5,7 +5,7 @@ import { SkillsCardProps } from './types'
 
 export const SkillsBlock_L: React.FC<SkillsCardProps> = ({ categories }) => {
     return (
-        <div className='flex flex-col grow gap-2 px-2 py-2.5 text-xs  leading-loose bg-paper rounded-lg border border-solid border-border w-96 h-[236px]'>
+        <div className='flex flex-col grow gap-2 px-2 py-2.5 text-xs  leading-loose bg-paper rounded-lg border border-solid border-border w-canvas-block h-[236px]'>
             {categories.map((category, index) => (
                 <div
                     key={index}
@@ -40,7 +40,7 @@ export const SkillsBlock_L: React.FC<SkillsCardProps> = ({ categories }) => {
 export const SkillsBlock_M: React.FC<SkillsCardProps> = ({ categories }) => {
       const categoriesForMedium = [categories[0], categories[categories.length - 1]]
     return (
-        <div className='flex flex-col grow gap-2 justify-center px-2 py-2.5  text-xs font-medium leading-loose bg-paper rounded-lg border border-solid border-border   w-96 h-[140px]'>
+        <div className='flex flex-col grow gap-2 justify-center px-2 py-2.5  text-xs font-medium leading-loose bg-paper rounded-lg border border-solid border-border   w-canvas-block h-[140px]'>
             {categoriesForMedium.map((category, index) => (
                 <div
                     key={index}
