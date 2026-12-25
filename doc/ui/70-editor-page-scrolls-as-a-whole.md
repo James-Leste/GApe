@@ -7,7 +7,7 @@
 | Area | Canvas editor / Layout |
 | Owner | — |
 | Depends on | — |
-| Related | [13](13-editor-no-page-boundary.md), [63](63-editor-and-blocks-not-responsive.md), [64](64-full-height-sections-overflow-header.md), [69](69-block-picker-scrolls-sideways.md), [71](71-auth-pages-scroll-outside-header.md), [73](73-editor-header-overflows-narrow-window.md) |
+| Related | [13](13-editor-no-page-boundary.md), [63](63-editor-and-blocks-not-responsive.md), [64](64-full-height-sections-overflow-header.md), [69](69-block-picker-scrolls-sideways.md), [71](71-auth-pages-scroll-outside-header.md), [73](73-editor-header-overflows-narrow-window.md), [76](76-scrollbar-toggle-shifts-layout.md) |
 | Files | `app/layout.tsx`, `app/canvas/mixed-size-lists.tsx`, `app/canvas/share/share_list.tsx` |
 | Updated | 2026-12-15 |
 

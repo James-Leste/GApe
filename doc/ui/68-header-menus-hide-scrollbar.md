@@ -7,7 +7,7 @@
 | Area | Header |
 | Owner | — |
 | Depends on | — |
-| Related | [36](36-account-menu-hover-only.md), [46](46-social-share-options-broken.md) |
+| Related | [36](36-account-menu-hover-only.md), [46](46-social-share-options-broken.md), [76](76-scrollbar-toggle-shifts-layout.md) |
 | Files | `components/ui/account-menu.tsx`, `components/ui/sharing.tsx` |
 | Updated | 2026-12-15 |
 
