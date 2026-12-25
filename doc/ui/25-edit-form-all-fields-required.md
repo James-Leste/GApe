@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented a0fb111 |
 | Priority | P1 |
 | Area | Edit panel |
-| Owner | fix/ui-25-optional-fields |
+| Owner | — |
 | Depends on | [24](24-edit-form-raw-field-labels.md) |
 | Related | [29](29-edit-panel-loses-edits-on-invalid-save.md) |
 | Files | `app/canvas/mixed-size-lists.tsx`, `components/blocks/v2/profile/has-text.ts`, `components/blocks/v2/profile/info-block.tsx`, `components/blocks/v2/profile/EducationCard.tsx`, `components/blocks/v2/profile/ExperienceCard.tsx`, `components/blocks/v2/profile/ProjectCard.tsx`, `components/blocks/v2/profile/PublicationCard.tsx`, `components/blocks/v2/profile/ProfileCard.tsx`, `components/blocks/v2/profile/SkillsCard.tsx` |
@@ -90,3 +90,4 @@ Mark only the essential fields as required, using the field schema from [24](24-
 - 2026-12-25 — Made only schema-required inputs required, marked them with an asterisk and a hint, and saved an empty tag input as `[]`.
 - 2026-12-25 — Hid empty optional fields with their icons, separators and borders on all profile block cards.
 - 2026-12-25 — Verified with tsc, lint, build and a server-render script. Browser check not attempted because of the proxy middleware issue.
+- 2026-12-25 — Merged in [PR #58](https://github.com/James-Leste/GApe/pull/58) as a0fb111.

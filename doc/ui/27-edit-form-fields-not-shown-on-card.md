@@ -2,14 +2,14 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Open |
+| Status | Rejected |
 | Priority | P2 |
 | Area | Edit panel / Blocks |
 | Owner | — |
 | Depends on | [24](24-edit-form-raw-field-labels.md) |
 | Related | — |
 | Files | `components/blocks/v2/profile/info-block.tsx`, `components/blocks/v2/profile/types.ts` |
-| Updated | 2026-12-15 |
+| Updated | 2026-12-25 |
 
 ## Problem
 
@@ -43,3 +43,4 @@ _Not started._
 ## Log
 
 - 2026-12-15 — Opened from UI review.
+- 2026-12-25 — Rejected by user.

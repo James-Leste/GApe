@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented 306efea |
 | Priority | P1 |
 | Area | Edit panel |
-| Owner | fix/ui-24-edit-form-labels |
+| Owner | — |
 | Depends on | — |
 | Related | [25](25-edit-form-all-fields-required.md), [26](26-edit-form-wrong-input-types.md), [27](27-edit-form-fields-not-shown-on-card.md) |
 | Files | `app/canvas/mixed-size-lists.tsx`, `components/blocks/v2/profile/fields.ts`, `components/blocks/v2/profile/types.ts` |
@@ -65,3 +65,4 @@ Define a field schema per block type: key, human label, input type, required or 
 - 2026-12-25 — Started on branch `fix/ui-24-edit-form-labels`.
 - 2026-12-25 — Added the per-block field schema in `fields.ts` and rendered the edit form from it.
 - 2026-12-25 — Verified with tsc, lint, build and a Node check of `getBlockFields`. Browser check blocked by the proxy middleware issue.
+- 2026-12-25 — Merged in [PR #57](https://github.com/James-Leste/GApe/pull/57) as 306efea.

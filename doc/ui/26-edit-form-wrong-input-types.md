@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented f03ccf9 |
 | Priority | P1 |
 | Area | Edit panel |
-| Owner | fix/ui-26-edit-form-input-types |
+| Owner | — |
 | Depends on | [24](24-edit-form-raw-field-labels.md) |
 | Related | [14](14-blocks-truncate-text-silently.md) |
 | Files | `app/canvas/mixed-size-lists.tsx`, `components/blocks/v2/profile/fields.ts`, `components/blocks/v2/profile/field-input.tsx`, `components/blocks/v2/profile/textarea-field.tsx`, `components/blocks/v2/profile/image-field.tsx`, `components/blocks/v2/profile/date-range-field.tsx`, `components/blocks/v2/profile/date-range.ts` |
@@ -84,3 +84,4 @@ Choose the input type from the field schema:
 - 2026-12-25 — Measured how much description text fits in each large block and set the soft limits.
 - 2026-12-25 — Added `FieldInput` with textarea, image upload, date range and typed inputs; wired it into the edit panel.
 - 2026-12-25 — Verified with tsc, lint, build, a Node check of the date parsing, and a browser check of the inputs. Edit panel itself not reachable because of the proxy middleware issue.
+- 2026-12-25 — Merged in [PR #59](https://github.com/James-Leste/GApe/pull/59) as f03ccf9.
