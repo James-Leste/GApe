@@ -45,7 +45,7 @@ A printed page made with GApe:
 ## System Flow
 
 ```mermaid
-flowchart TD
+flowchart LR
     home([Home page]) --> session{Signed in?}
     private([Direct link to a private page]) --> session
 
