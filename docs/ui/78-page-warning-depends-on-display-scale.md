@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented f263227 |
 | Priority | P1 |
 | Area | Canvas editor |
-| Owner | fix/ui-78-page-check-differs-by-screen |
+| Owner | — |
 | Depends on | — |
 | Related | [13](13-editor-no-page-boundary.md), [75](75-editor-page-top-edge-invisible.md), [77](77-canvas-width-not-two-blocks.md) |
 | Files | `app/canvas/mixed-size-lists.tsx` |
@@ -91,3 +91,4 @@ Alternatives:
 - 2026-12-26 — Opened from a user report: the page warning appears on an external monitor although no block crosses the page line.
 - 2026-12-26 — Reproduced in Chromium, traced to border rounding in the check added with [77](77-canvas-width-not-two-blocks.md), and tested the proposed check.
 - 2026-12-26 — Implemented at the user's request on `fix/ui-78-page-check-differs-by-screen` and verified in the real editor.
+- 2026-12-26 — Merged in #60 (`f263227`).

@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented 1a82089 |
 | Priority | P2 |
 | Area | Canvas editor |
-| Owner | fix/ui-79-smooth-sync-animation |
+| Owner | — |
 | Depends on | — |
 | Related | [28](28-block-delete-unsafe.md), [80](80-preview-illustration-is-static.md) |
 | Files | `app/canvas/mixed-size-lists.tsx`, `app/canvas/use-canvas-sync.ts`, `app/canvas/scripts/animate-blocks.ts`, `app/canvas/actions.ts` |
@@ -81,3 +81,4 @@ Alternatives:
 - 2026-12-26 — Implemented on `feat/ui-79-live-canvas-sync` and verified with two browsers.
 - 2026-12-26 — Merged in #61. The user saw no smooth animation: Windows animations were off on their computer, and the first version covered most of the distance in 0.2 seconds.
 - 2026-12-26 — Slowed the animation down, made hidden tabs wait, and added a highlight for "reduce motion", on `fix/ui-79-smooth-sync-animation`.
+- 2026-12-26 — The smoother animation was merged in #62 (`1a82089`).

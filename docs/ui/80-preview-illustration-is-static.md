@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Implemented de2372e |
 | Priority | P2 |
 | Area | Landing page, Authentication |
-| Owner | feat/page-preview-content |
+| Owner | — |
 | Depends on | — |
 | Related | [56](56-landing-does-not-explain-product.md), [71](71-auth-pages-scroll-outside-header.md), [79](79-canvas-not-synced-between-devices.md) |
 | Files | `components/page-preview.tsx`, `app/page.tsx`, `app/canvas/scripts/animate-blocks.ts` |
@@ -64,3 +64,4 @@ Build the illustration with the editor's drag library and its glide animation, s
 
 - 2026-12-26 — Opened at the user's request and implemented on `feat/interactive-page-preview`.
 - 2026-12-26 — Merged in #66. The user asked for visual cues and real placeholder content; added on `feat/page-preview-content`.
+- 2026-12-26 — The cues and content were merged in #67 (`de2372e`).
