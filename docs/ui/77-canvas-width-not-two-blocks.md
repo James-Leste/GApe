@@ -7,7 +7,7 @@
 | Area | Canvas editor / Share page |
 | Owner | — |
 | Depends on | — |
-| Related | [63](63-editor-and-blocks-not-responsive.md), [73](73-editor-header-overflows-narrow-window.md) |
+| Related | [63](63-editor-and-blocks-not-responsive.md), [73](73-editor-header-overflows-narrow-window.md), [78](78-page-warning-depends-on-display-scale.md) |
 | Files | `app/canvas/mixed-size-lists.tsx`, `app/canvas/share/share_list.tsx`, `app/globals.css`, `tailwind.config.ts`, `components/blocks/v2/profile/*.tsx` |
 | Updated | 2026-12-25 |
 
