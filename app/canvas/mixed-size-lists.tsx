@@ -167,7 +167,6 @@ export default function App({ canvas_id }: { canvas_id: string }) {
     const [templateStatus, setTemplateStatus] = useState<LoadStatus>('loading')
     const [pageOverflow, setPageOverflow] = useState<boolean>(false)
     const sheetRef = useRef<HTMLDivElement>(null)
-    const pageEndRef = useRef<HTMLDivElement>(null)
     const [blocks, setBlocks] = useState<BlockMap>(new Map())
     const [templates, setTemplates] = useState<ItemType[]>([])
     const [columns, setColumns] = useState<ItemMap>({})
@@ -207,13 +206,12 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
     useEffect(() => {
         const sheet = sheetRef.current
-        const pageEnd = pageEndRef.current
-        if (!sheet || !pageEnd) return
+        if (!sheet) return
         const observer = new ResizeObserver(() => {
-            setPageOverflow(
-                sheet.getBoundingClientRect().bottom >
-                    pageEnd.getBoundingClientRect().bottom + 0.5
-            )
+            // Same A4 ratio as --canvas-page-height. Don't measure the page-end
+            // marker: its border thickness changes with the display scale.
+            const { width, height } = sheet.getBoundingClientRect()
+            setPageOverflow(height > (width * 297) / 210 + 0.5)
         })
         observer.observe(sheet, { box: 'border-box' })
         return () => observer.disconnect()
@@ -1145,10 +1143,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                         ) : null}
                     </DragDropContext>
                     <PageStartMarker />
-                    <PageEndMarker
-                        markerRef={pageEndRef}
-                        overflowing={showOverflow}
-                    />
+                    <PageEndMarker overflowing={showOverflow} />
                     {canvasEmpty ? <EmptyCanvasHint /> : null}
                     {canvasFailed ? (
                         <CanvasError onRetry={retryCanvas} />
@@ -1254,17 +1249,10 @@ function PageStartMarker() {
     )
 }
 
-function PageEndMarker({
-    markerRef,
-    overflowing,
-}: {
-    markerRef: React.Ref<HTMLDivElement>
-    overflowing: boolean
-}) {
+function PageEndMarker({ overflowing }: { overflowing: boolean }) {
     return (
         <>
             <div
-                ref={markerRef}
                 aria-hidden
                 className={`pointer-events-none absolute inset-x-0 top-[calc(var(--canvas-page-height)_-_2px)] z-10 border-t-2 border-dashed print:hidden ${
                     overflowing ? 'border-destructive' : 'border-primary/60'

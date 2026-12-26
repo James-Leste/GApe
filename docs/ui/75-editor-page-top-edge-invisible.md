@@ -7,7 +7,7 @@
 | Area | Canvas editor |
 | Owner | — |
 | Depends on | — |
-| Related | [13](13-editor-no-page-boundary.md) |
+| Related | [13](13-editor-no-page-boundary.md), [78](78-page-warning-depends-on-display-scale.md) |
 | Files | `app/canvas/mixed-size-lists.tsx` |
 | Updated | 2026-12-16 |
 
