@@ -92,7 +92,8 @@ export function finishBlockAnimations(sheet: HTMLElement | null) {
 export function animateBlockChanges(
     sheet: HTMLElement,
     movedBlocks: Set<string>,
-    update: () => void
+    update: () => void,
+    duration = DURATION
 ) {
     // Measured mid-animation on purpose: a new change continues from there.
     const before = getBlockPositions(sheet)
@@ -116,7 +117,7 @@ export function animateBlockChanges(
             if (frames) {
                 element.animate(frames, {
                     id: ANIMATION_ID,
-                    duration: DURATION,
+                    duration,
                 })
             }
         })

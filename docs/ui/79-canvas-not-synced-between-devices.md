@@ -7,7 +7,7 @@
 | Area | Canvas editor |
 | Owner | fix/ui-79-smooth-sync-animation |
 | Depends on | — |
-| Related | [28](28-block-delete-unsafe.md) |
+| Related | [28](28-block-delete-unsafe.md), [80](80-preview-illustration-is-static.md) |
 | Files | `app/canvas/mixed-size-lists.tsx`, `app/canvas/use-canvas-sync.ts`, `app/canvas/scripts/animate-blocks.ts`, `app/canvas/actions.ts` |
 | Updated | 2026-12-26 |
 

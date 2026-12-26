@@ -7,7 +7,7 @@
 | Area | Authentication / Layout |
 | Owner | — |
 | Depends on | [70](70-editor-page-scrolls-as-a-whole.md) |
-| Related | [10](10-auth-pages-not-responsive.md), [64](64-full-height-sections-overflow-header.md), [70](70-editor-page-scrolls-as-a-whole.md) |
+| Related | [10](10-auth-pages-not-responsive.md), [64](64-full-height-sections-overflow-header.md), [70](70-editor-page-scrolls-as-a-whole.md), [80](80-preview-illustration-is-static.md) |
 | Files | `app/authentication/layout.tsx` |
 | Updated | 2026-12-15 |
 
