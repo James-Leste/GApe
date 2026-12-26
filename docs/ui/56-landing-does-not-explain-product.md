@@ -7,7 +7,7 @@
 | Area | Landing page |
 | Owner | — |
 | Depends on | — |
-| Related | [57](57-landing-empty-about-section.md), [58](58-landing-actions-equal-weight.md), [0](0-auth-placeholder-intro-panel.md) |
+| Related | [57](57-landing-empty-about-section.md), [58](58-landing-actions-equal-weight.md), [0](0-auth-placeholder-intro-panel.md), [80](80-preview-illustration-is-static.md) |
 | Files | `app/page.tsx`, `components/page-preview.tsx`, `app/authentication/layout.tsx` |
 | Updated | 2026-12-15 |
 
