@@ -3,7 +3,7 @@ import { createClient } from '@/utils/supabase/server'
 import { AccountMenu } from '@/components/ui/account-menu'
 
 export default async function UserInfo() {
-    const supabase = createClient()
+    const supabase = await createClient()
 
     const { data, error } = await supabase.auth.getUser()
 

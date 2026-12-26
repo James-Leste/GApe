@@ -36,7 +36,7 @@ A printed page made with GApe:
 
 | Area | Technology |
 | --- | --- |
-| Framework | [Next.js](https://nextjs.org/) 14, [React](https://react.dev/) 18, [TypeScript](https://www.typescriptlang.org/) |
+| Framework | [Next.js](https://nextjs.org/) 15, [React](https://react.dev/) 18, [TypeScript](https://www.typescriptlang.org/) |
 | Styling | [Tailwind CSS](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/) |
 | Drag and drop | [@hello-pangea/dnd](https://github.com/hello-pangea/dnd) |
 | Database, authentication and live sync | [Supabase](https://supabase.com/) |

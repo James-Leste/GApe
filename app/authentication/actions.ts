@@ -37,7 +37,7 @@ function checkNewPassword(formData: FormData) {
 }
 
 export async function emailLogin(formData: FormData): Promise<UserResult> {
-    const supabase = createClient()
+    const supabase = await createClient()
 
     // type-casting here for convenience
     // in practice, you should validate your inputs
@@ -61,7 +61,7 @@ export async function emailSignup(formData: FormData): Promise<SignupResult> {
         return { success: false, message: passwordError }
     }
 
-    const supabase = createClient()
+    const supabase = await createClient()
 
     const credentials = {
         email: formData.get('email') as string,
@@ -84,7 +84,7 @@ export async function emailSignup(formData: FormData): Promise<SignupResult> {
 export async function signout(): Promise<
     { success: true } | { success: false; message: string }
 > {
-    const supabase = createClient()
+    const supabase = await createClient()
 
     const { error } = await supabase.auth.signOut()
 

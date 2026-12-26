@@ -1,5 +1,6 @@
 /** @format */
 
+import { Suspense } from 'react'
 import { LayoutGrid, Printer, Share2 } from 'lucide-react'
 
 import { PagePreview } from '@/components/page-preview'
@@ -13,7 +14,10 @@ export default function AuthLayout({
         <div className='grid h-full grid-rows-1 bg-background lg:grid-cols-2'>
             <BrandPanel />
             <main className='flex overflow-y-auto px-4 py-10 sm:px-8'>
-                <div className='m-auto w-full max-w-sm'>{children}</div>
+                <div className='m-auto w-full max-w-sm'>
+                    {/* The forms read the URL query, which needs a boundary. */}
+                    <Suspense>{children}</Suspense>
+                </div>
             </main>
         </div>
     )

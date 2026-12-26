@@ -2,14 +2,16 @@
 
 import App from '@/app/canvas/mixed-size-lists'
 
-export default function EditCanvasPage({
+export default async function EditCanvasPage({
     params,
 }: {
-    params: { canvasId: string }
+    params: Promise<{ canvasId: string }>
 }) {
+    const { canvasId } = await params
+
     return (
         <div className='h-full'>
-            <App canvas_id={params.canvasId}></App>
+            <App canvas_id={canvasId}></App>
         </div>
     )
 }
