@@ -44,7 +44,29 @@ A printed page made with GApe:
 
 ## System Flow
 
-![Flowchart of the GApe pages, from the start page through authentication to the main page](readme_images/systemdiagram.png)
+```mermaid
+flowchart TD
+    home([Home page]) --> session{Signed in?}
+    private([Direct link to a private page]) --> session
+
+    session -- "No, new user" --> register[Register]
+    register --> confirm[Confirm by email] --> login[Log in]
+    session -- "No, has an account" --> login
+    session -- Yes --> canvases
+    login --> canvases
+
+    subgraph workspace [Private pages]
+        canvases[My canvases<br/>create, open or delete] -- Edit --> editor[Canvas editor]
+        editor -- "Add, drag, edit or<br/>delete a block" --> saved[(Saved in Supabase)]
+        saved -- "Live sync" --> others[Same canvas open in<br/>other windows and devices]
+    end
+
+    editor -- "Print or download PDF" --> paper([Paper or PDF copy])
+    editor -- "Preview or share link" --> share
+    visitor([Visitor with the link]) -- "No account needed" --> share[Shared page<br/>blocks can be moved,<br/>but nothing is saved]
+```
+
+A direct link to a private page opens that page after you log in. Signing out returns you to the home page.
 
 ## Contributing
 
