@@ -3,7 +3,14 @@
 import type { ItemMap } from './types'
 
 const ANIMATION_ID = 'remote-block-move'
-const DURATION = 600
+// Slow enough to follow by eye: pick up, carry across, put down.
+const DURATION = 1000
+const GLIDE = 'cubic-bezier(0.45, 0, 0.25, 1)'
+
+interface Position {
+    x: number
+    y: number
+}
 
 const getIds = (columns: ItemMap, key: string) =>
     (columns[key] ?? []).map((item) => item.id)
@@ -57,7 +64,7 @@ export function getMovedBlocks(before: ItemMap, after: ItemMap): Set<string> {
 function getBlockPositions(sheet: HTMLElement) {
     // Relative to the sheet, so scrolling doesn't count as movement.
     const origin = sheet.getBoundingClientRect()
-    const positions = new Map<string, { x: number; y: number }>()
+    const positions = new Map<string, Position>()
     sheet
         .querySelectorAll<HTMLElement>('[data-rfd-draggable-id]')
         .forEach((element) => {
@@ -92,54 +99,83 @@ export function animateBlockChanges(
     update()
     finishBlockAnimations(sheet)
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
+    const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches
     const after = getBlockPositions(sheet)
     sheet
         .querySelectorAll<HTMLElement>('[data-rfd-draggable-id]')
         .forEach((element) => {
             const id = element.dataset.rfdDraggableId!
-            const from = before.get(id)
-            const to = after.get(id)!
-            const options = {
-                id: ANIMATION_ID,
-                duration: DURATION,
-                easing: 'cubic-bezier(0.2, 0, 0, 1)',
-            }
-            if (!from) {
-                element.animate([{ opacity: 0 }, { opacity: 1 }], options)
-                return
-            }
-            const x = from.x - to.x
-            const y = from.y - to.y
-            if (Math.abs(x) < 1 && Math.abs(y) < 1) return
-
-            if (!movedBlocks.has(id)) {
-                element.animate(
-                    [
-                        { transform: `translate(${x}px, ${y}px)` },
-                        { transform: 'none' },
-                    ],
-                    options
-                )
-                return
-            }
-            const lifted = {
-                zIndex: 20,
-                borderRadius: '0.5rem',
-                boxShadow: '0 12px 24px -6px rgb(0 0 0 / 0.35)',
-            }
-            element.animate(
-                [
-                    { ...lifted, transform: `translate(${x}px, ${y}px)` },
-                    { ...lifted, transform: 'none', offset: 0.85 },
-                    {
-                        ...lifted,
-                        transform: 'none',
-                        boxShadow: '0 0 0 0 rgb(0 0 0 / 0)',
-                    },
-                ],
-                options
+            const frames = getFrames(
+                before.get(id),
+                after.get(id)!,
+                movedBlocks.has(id),
+                reduceMotion
             )
+            if (frames) {
+                element.animate(frames, {
+                    id: ANIMATION_ID,
+                    duration: DURATION,
+                })
+            }
         })
+}
+
+function getFrames(
+    from: Position | undefined,
+    to: Position,
+    moved: boolean,
+    reduceMotion: boolean
+): Keyframe[] | undefined {
+    if (!from) return [{ opacity: 0 }, { opacity: 1 }]
+
+    if (reduceMotion) {
+        // No movement, but still show which blocks changed place.
+        if (!moved) return
+        const radius = { borderRadius: '0.5rem' }
+        return [
+            { ...radius, boxShadow: '0 0 0 4px hsl(var(--primary) / 0.9)' },
+            { ...radius, boxShadow: '0 0 0 4px hsl(var(--primary) / 0)' },
+        ]
+    }
+
+    const x = from.x - to.x
+    const y = from.y - to.y
+    if (Math.abs(x) < 1 && Math.abs(y) < 1) return
+
+    if (!moved) {
+        const start = { transform: `translate(${x}px, ${y}px)` }
+        const end = { transform: 'translate(0, 0)' }
+        return [
+            start,
+            { ...start, offset: 0.2, easing: GLIDE },
+            { ...end, offset: 0.75 },
+            end,
+        ]
+    }
+
+    const base = { zIndex: 20, borderRadius: '0.5rem' }
+    const flat = { ...base, boxShadow: '0 0 0 0 rgb(0 0 0 / 0)' }
+    const lifted = { ...base, boxShadow: '0 16px 32px -8px rgb(0 0 0 / 0.4)' }
+    return [
+        {
+            ...flat,
+            transform: `translate(${x}px, ${y}px) scale(1)`,
+            easing: 'ease-out',
+        },
+        {
+            ...lifted,
+            transform: `translate(${x}px, ${y}px) scale(1.03)`,
+            offset: 0.15,
+            easing: GLIDE,
+        },
+        {
+            ...lifted,
+            transform: 'translate(0, 0) scale(1.03)',
+            offset: 0.85,
+            easing: 'ease-in',
+        },
+        { ...flat, transform: 'translate(0, 0) scale(1)' },
+    ]
 }

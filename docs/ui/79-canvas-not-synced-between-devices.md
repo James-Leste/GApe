@@ -5,7 +5,7 @@
 | Status | In progress |
 | Priority | P2 |
 | Area | Canvas editor |
-| Owner | feat/ui-79-live-canvas-sync |
+| Owner | fix/ui-79-smooth-sync-animation |
 | Depends on | — |
 | Related | [28](28-block-delete-unsafe.md) |
 | Files | `app/canvas/mixed-size-lists.tsx`, `app/canvas/use-canvas-sync.ts`, `app/canvas/scripts/animate-blocks.ts`, `app/canvas/actions.ts` |
@@ -49,12 +49,15 @@ Alternatives:
 - [x] The receiving device doesn't save anything back.
 - [x] If both devices drop at the same time, both end up showing the saved order.
 - [x] A failed reload leaves the canvas as it was, and the canvas catches up when it is shown again.
-- [x] With "reduce motion" turned on, the layout updates without animation.
+- [x] With "reduce motion" turned on, moved blocks are briefly highlighted instead of moving.
+- [x] The animation is slow enough to follow, and plays when the canvas is on screen.
 
 ### Implementation notes
 
 - `use-canvas-sync.ts`: joins the channel, sends the message after each saved change, and reloads on a message, on connecting or reconnecting, and when the tab becomes visible. Reloads wait for local changes to finish. Data fetched before a local change is thrown away and fetched again.
-- `scripts/animate-blocks.ts`: compares block positions before and after the update and animates the difference over 600ms. It works out which blocks were really moved, so only those are lifted. Running animations end as soon as the user starts a drag.
+- `scripts/animate-blocks.ts`: compares block positions before and after the update and animates the difference over one second: pick up, glide, put down. It works out which blocks were really moved, so only those are lifted. Running animations end as soon as the user starts a drag.
+- Windows "Animation effects" turned off counts as "reduce motion" in browsers, so blocks don't glide there. Turn it on under Settings > Accessibility > Visual effects.
+- While the tab is hidden, updates wait until it is shown, so the animation isn't missed.
 - `mixed-size-lists.tsx`: loading is split into `fetchColumns` (fetch) and `initMap` (show). Blocks are now fetched in one request instead of one each. If that request fails the load fails, where before a failed block silently went missing.
 - `actions.ts`: added `getBlocksByIds`. `deleteBlock` now waits for the column update, so the message isn't sent before the delete is saved.
 - Leftover: a save still overwrites the whole order, so the last one wins. If one device adds a block while another is mid-drag, the drop can still remove the new block from the canvas. Fixing that needs a database function that moves one block.
@@ -65,6 +68,7 @@ Alternatives:
 
 - **Two browsers:** two separate Chromium 146 browsers, both signed in with the test account, ran the full editor component on a temporary route, because the proxy blocks the auth middleware on `/canvas/edit/<id>`. Messages went through the real Supabase Realtime service. Block data was kept in memory by the test, so nothing was written to the database.
 - 16 checks covered all the acceptance criteria and passed twice in a row. Drags used keyboard events sent to the drag library, not a mouse.
+- **Animation at normal speed:** the moved block's position was recorded on every frame in the same two-browser setup. It took 997ms over 61 frames, with no step larger than 24px of the 392px distance. A hidden tab, "reduce motion", and starting a drag during the animation were also checked.
 - **Database query:** the new `getBlocksByIds` query was run read-only against the real database, with three ids and with none.
 - **Supabase settings:** Broadcast works on the project as it is. Subscribing to `postgres_changes` on `blockColumn` and `blocks` was refused, because it is not enabled.
 - **Static checks:** `tsc --noEmit` passes. ESLint reports no errors on `app/canvas`, only existing warnings.
@@ -75,3 +79,5 @@ Alternatives:
 - 2026-12-26 — Opened at the user's request, with approval to implement it.
 - 2026-12-26 — Found that database change events are off in Supabase but Broadcast works, and chose Broadcast.
 - 2026-12-26 — Implemented on `feat/ui-79-live-canvas-sync` and verified with two browsers.
+- 2026-12-26 — Merged in #61. The user saw no smooth animation: Windows animations were off on their computer, and the first version covered most of the distance in 0.2 seconds.
+- 2026-12-26 — Slowed the animation down, made hidden tabs wait, and added a highlight for "reduce motion", on `fix/ui-79-smooth-sync-animation`.

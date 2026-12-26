@@ -35,7 +35,8 @@ export function useCanvasSync(
 
     const sync = useCallback(async () => {
         syncNeededRef.current = true
-        if (syncingRef.current) return
+        // Wait until the canvas is on screen, so the animation can be seen.
+        if (syncingRef.current || document.hidden) return
         syncingRef.current = true
         try {
             while (syncNeededRef.current && localChangesRef.current === 0) {
@@ -93,7 +94,7 @@ export function useCanvasSync(
             })
         channelRef.current = channel
 
-        // Phones and laptops drop the connection while asleep.
+        // Also covers phones and laptops, which drop the connection while asleep.
         const syncWhenVisible = () => {
             if (document.visibilityState === 'visible') sync()
         }
