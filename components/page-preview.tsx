@@ -1,7 +1,7 @@
 /** @format */
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import {
     DragDropContext,
@@ -10,6 +10,17 @@ import {
     type DraggableLocation,
     type DropResult,
 } from '@hello-pangea/dnd'
+import {
+    BookOpen,
+    Briefcase,
+    FolderKanban,
+    GraduationCap,
+    GripVertical,
+    Mail,
+    MapPin,
+    Wrench,
+    type LucideIcon,
+} from 'lucide-react'
 
 import {
     animateBlockChanges,
@@ -31,16 +42,102 @@ const blockSpace = (id: string) => (TALL_BLOCKS.has(id) ? 120 : 72)
 // Fits two tall blocks and a short one. Must match the column's h-[312px].
 const COLUMN_SPACE = 312
 
+// A made-up person, using the block types the editor offers.
+const blockContent: Record<string, ReactNode> = {
+    profile: (
+        <>
+            <div className='flex items-center gap-1.5'>
+                <div className='flex h-8 w-7 shrink-0 items-center justify-center rounded-sm bg-primary/15 text-[11px] font-semibold text-primary'>
+                    AM
+                </div>
+                <BlockTitle title='Alex Morgan' subtitle='Product Designer' />
+            </div>
+            <BlockText>
+                I turn complex tools into products people enjoy.
+            </BlockText>
+            <div className='mt-auto border-t border-border pt-1'>
+                <Contact icon={Mail}>alex@example.com</Contact>
+                <Contact icon={MapPin}>Helsinki, Finland</Contact>
+            </div>
+        </>
+    ),
+    skills: (
+        <>
+            <BlockTitle icon={Wrench} title='Skills' />
+            <div className='flex gap-1 overflow-hidden'>
+                {['Figma', 'React', 'Research'].map((skill) => (
+                    <span
+                        key={skill}
+                        className='rounded-sm border border-primary/30 bg-primary/5 px-1 font-medium text-primary'
+                    >
+                        {skill}
+                    </span>
+                ))}
+            </div>
+        </>
+    ),
+    experience: (
+        <>
+            <BlockTitle
+                icon={Briefcase}
+                title='Senior Designer'
+                subtitle='Northwind | 2022 – now'
+            />
+            <BlockText>
+                Led the redesign of the booking app and raised completed orders
+                by 24%. Built a design system now used by six teams.
+            </BlockText>
+        </>
+    ),
+    education: (
+        <>
+            {' '}
+            <BlockTitle
+                icon={GraduationCap}
+                title='MA, Design'
+                subtitle='Lakeside University | 2019'
+            />
+            <BlockText>Thesis on readability.</BlockText>
+        </>
+    ),
+    projects: (
+        <>
+            <BlockTitle
+                icon={FolderKanban}
+                title='Trail Map'
+                subtitle='Side project | 2024'
+            />
+            <BlockText>
+                An offline hiking map with saved routes, used by 3,000 walkers.
+                Designed and built from scratch with open map data.
+            </BlockText>
+        </>
+    ),
+    publication: (
+        <>
+            {' '}
+            <BlockTitle
+                icon={BookOpen}
+                title='Calm by Design'
+                subtitle='Design Journal | 2023'
+            />
+            <BlockText>Why less is clearer.</BlockText>
+        </>
+    ),
+}
+
 const createBlock = (id: string) => ({
     id,
     component: (
-        <PreviewBlock tall={TALL_BLOCKS.has(id)} avatar={id === 'profile'} />
+        <PreviewBlock tall={TALL_BLOCKS.has(id)}>
+            {blockContent[id]}
+        </PreviewBlock>
     ),
 })
 
 const initialColumns: ItemMap = {
     left: ['profile', 'skills', 'experience'].map(createBlock),
-    right: ['education', 'projects', 'languages'].map(createBlock),
+    right: ['education', 'projects', 'publication'].map(createBlock),
 }
 
 const fits = (columns: ItemMap) =>
@@ -241,12 +338,19 @@ export function PagePreview({ className }: { className?: string }) {
                                                     tabIndex={undefined}
                                                     ref={provided.innerRef}
                                                     className={cn(
-                                                        'relative mb-2 shrink-0 rounded-md bg-paper ring-primary/50 hover:ring-2',
+                                                        'group relative mb-2 shrink-0 rounded-md bg-paper ring-primary/50 hover:ring-2',
                                                         snapshot.isDragging &&
                                                             'shadow-lg ring-2'
                                                     )}
                                                 >
                                                     {block.component}
+                                                    <GripVertical
+                                                        className={cn(
+                                                            'absolute right-0.5 top-1.5 size-3.5 text-muted-foreground transition-colors group-hover:text-primary',
+                                                            snapshot.isDragging &&
+                                                                'text-primary'
+                                                        )}
+                                                    />
                                                 </div>
                                             )}
                                         </Draggable>
@@ -262,31 +366,63 @@ export function PagePreview({ className }: { className?: string }) {
     )
 }
 
-function PreviewBlock({ tall, avatar }: { tall: boolean; avatar: boolean }) {
+function PreviewBlock({
+    tall,
+    children,
+}: {
+    tall: boolean
+    children: ReactNode
+}) {
     return (
         <div
             className={cn(
-                'flex flex-col gap-1.5 rounded-md border border-border p-2',
+                'flex flex-col gap-1 overflow-hidden rounded-md border border-border p-2 text-[9px] leading-3 text-foreground',
                 tall ? 'h-28' : 'h-16'
             )}
         >
-            <div className='flex items-center gap-1.5'>
-                <div
-                    className={cn(
-                        'rounded-sm',
-                        avatar ? 'h-7 w-6 bg-accent' : 'h-3 w-3 bg-primary/30'
-                    )}
-                />
-                <div className='h-2 w-1/2 rounded-full bg-foreground/70' />
+            {children}
+        </div>
+    )
+}
+
+function BlockTitle({
+    icon: Icon,
+    title,
+    subtitle,
+}: {
+    icon?: LucideIcon
+    title: string
+    subtitle?: string
+}) {
+    return (
+        <div className='min-w-0'>
+            {/* Leaves space for the grip in the corner. */}
+            <div className='flex items-center gap-1 pr-2.5'>
+                {Icon && <Icon className='size-3 shrink-0 text-primary' />}
+                <span className='truncate text-[11px] font-semibold leading-4'>
+                    {title}
+                </span>
             </div>
-            <div className='h-1.5 w-full rounded-full bg-secondary' />
-            <div className='h-1.5 w-5/6 rounded-full bg-secondary' />
-            {tall && (
-                <>
-                    <div className='h-1.5 w-full rounded-full bg-secondary' />
-                    <div className='h-1.5 w-2/3 rounded-full bg-secondary' />
-                </>
-            )}
+            {subtitle && <div className='truncate'>{subtitle}</div>}
+        </div>
+    )
+}
+
+function BlockText({ children }: { children: ReactNode }) {
+    return <p className='text-muted-foreground'>{children}</p>
+}
+
+function Contact({
+    icon: Icon,
+    children,
+}: {
+    icon: LucideIcon
+    children: ReactNode
+}) {
+    return (
+        <div className='flex items-center gap-1'>
+            <Icon className='size-2.5 shrink-0' />
+            <span className='truncate'>{children}</span>
         </div>
     )
 }

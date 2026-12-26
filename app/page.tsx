@@ -1,7 +1,13 @@
 /** @format */
 
 import Link from 'next/link'
-import { ArrowRight, LayoutGrid, PencilLine, Share2 } from 'lucide-react'
+import {
+    ArrowRight,
+    GripVertical,
+    LayoutGrid,
+    PencilLine,
+    Share2,
+} from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { PagePreview } from '@/components/page-preview'
@@ -75,7 +81,22 @@ export default async function LandingPage() {
                         )}
                     </div>
                 </div>
-                <PagePreview className='mx-auto lg:mr-0' />
+                <div className='mx-auto flex w-full max-w-sm flex-col gap-3 lg:mr-0'>
+                    <PagePreview />
+                    {/* Hidden from screen readers, like the preview itself. */}
+                    <p
+                        aria-hidden
+                        className='flex items-center justify-center gap-1 text-sm text-muted-foreground'
+                    >
+                        <GripVertical className='h-4 w-4 text-primary' />
+                        <span className='[@media(hover:none)]:hidden'>
+                            Try it: drag a block to move it
+                        </span>
+                        <span className='hidden [@media(hover:none)]:inline'>
+                            Try it: press and hold a block to move it
+                        </span>
+                    </p>
+                </div>
             </section>
 
             <section

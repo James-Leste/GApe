@@ -5,10 +5,10 @@
 | Status | In progress |
 | Priority | P2 |
 | Area | Landing page, Authentication |
-| Owner | feat/interactive-page-preview |
+| Owner | feat/page-preview-content |
 | Depends on | — |
 | Related | [56](56-landing-does-not-explain-product.md), [71](71-auth-pages-scroll-outside-header.md), [79](79-canvas-not-synced-between-devices.md) |
-| Files | `components/page-preview.tsx`, `app/canvas/scripts/animate-blocks.ts` |
+| Files | `components/page-preview.tsx`, `app/page.tsx`, `app/canvas/scripts/animate-blocks.ts` |
 | Updated | 2026-12-26 |
 
 ## Problem
@@ -38,13 +38,17 @@ Build the illustration with the editor's drag library and its glide animation, s
 - [x] The movement pauses while the pointer is on the illustration.
 - [x] The illustration never changes size, so the content around it doesn't shift.
 - [x] With "reduce motion" turned on, blocks don't move by themselves but can still be dragged.
+- [x] Every block shows a grip, and the landing page says that blocks can be dragged.
+- [x] The blocks show example CV content instead of grey bars.
 
 ### Implementation notes
 
 - `page-preview.tsx` is now a client component. One move takes 2.2 seconds and starts every 3.8 seconds. It stops while the tab is hidden or the illustration is off screen.
 - When the pointer arrives during a move, the move finishes at four times the speed, so there is no moving target to grab.
 - `animateBlockChanges` takes an optional duration. The editor keeps its one second.
-- Leftover: the first load of the landing page grows from 106 kB to 145 kB, mostly from the drag library.
+- The blocks show a made-up person, with the block types the landing page lists.
+- The hint under the page is only on the landing page. The brand panel on the authentication pages already lists drag and drop, and has no spare height. On touch screens the hint says "press and hold", which is how the drag library starts a drag there.
+- Leftover: the first load of the landing page grows from 106 kB to 147 kB, mostly from the drag library.
 - Leftover: the arrangement is not remembered after a reload.
 
 ### Verification
@@ -53,8 +57,10 @@ Build the illustration with the editor's drag library and its glide animation, s
 - About 600 sped-up random moves gave more than 370 different layouts, and no column was ever too full.
 - At 390px wide the landing page has no sideways scrolling.
 - `next build` and `tsc --noEmit` pass, and ESLint and the browser console report no warnings from the change.
+- After adding the content, the same 18 checks passed again. No text is cut off at 1440px or 360px wide.
 - **Not tested:** dragging by touch on a real phone, and other browsers.
 
 ## Log
 
 - 2026-12-26 — Opened at the user's request and implemented on `feat/interactive-page-preview`.
+- 2026-12-26 — Merged in #66. The user asked for visual cues and real placeholder content; added on `feat/page-preview-content`.
