@@ -7,7 +7,7 @@
 | Area | Edit panel |
 | Owner | — |
 | Depends on | — |
-| Related | [23](23-editor-no-undo-or-save-status.md), [49](49-canvas-delete-no-confirmation.md) |
+| Related | [23](23-editor-no-undo-or-save-status.md), [49](49-canvas-delete-no-confirmation.md), [79](79-canvas-not-synced-between-devices.md) |
 | Files | `app/canvas/mixed-size-lists.tsx` |
 | Updated | 2026-12-15 |
 

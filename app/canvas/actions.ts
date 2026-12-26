@@ -45,6 +45,18 @@ export const getBlockById = async (block_id: string) => {
     }
 }
 
+export const getBlocksByIds = async (block_ids: string[]) => {
+    const { data, error } = await supabase
+        .from('blocks')
+        .select('*')
+        .in('id', block_ids)
+    if (error) {
+        console.error('Error fetching blocks:', error)
+        return
+    }
+    return data
+}
+
 //done
 export const addBlock = async (
     canvas_id: string,
@@ -206,7 +218,7 @@ export const deleteBlock = async (
         console.log(current_list)
         const updated_list = current_list.filter((id) => id !== block_id)
         console.log(updated_list)
-        updateBlockColumn(canvas_id, column, updated_list)
+        await updateBlockColumn(canvas_id, column, updated_list)
     }
 }
 
