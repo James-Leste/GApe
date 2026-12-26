@@ -124,7 +124,7 @@ export default function HeaderMenu({ children }: HeaderMenuProps) {
                 <div className='mx-4 gap-4  flex items-center justify-between w-full'>
                     <div className=' h-full pl-9 pr-9 flex flex-col justify-center items-center '>
                         <div className='text-primary text-2xl font-semibold break-words'>
-                            <a href='/'>GApe</a>
+                            <Link href='/'>GApe</Link>
                         </div>
                     </div>
                     {editCanvasId && <ToolBar canvasId={editCanvasId} />}
