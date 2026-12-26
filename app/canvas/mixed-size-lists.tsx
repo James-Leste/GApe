@@ -3,10 +3,17 @@
 import styled from '@emotion/styled'
 import React, { ReactNode, useEffect, useRef, useState } from 'react'
 import { useMemo } from 'react'
+import { flushSync } from 'react-dom'
 import { DragDropContext, Draggable, Droppable } from '@hello-pangea/dnd'
 import type { DropResult } from '@hello-pangea/dnd'
 import type { ItemMap, ItemType } from './scripts/types'
 import { reorderQuoteMap } from './scripts/reorder'
+import {
+    animateBlockChanges,
+    finishBlockAnimations,
+    getMovedBlocks,
+} from './scripts/animate-blocks'
+import { useCanvasSync } from './use-canvas-sync'
 import { Button } from '@/components/ui/button'
 import { createClient } from '@/utils/supabase/client'
 import { User } from '@supabase/supabase-js'
@@ -16,8 +23,8 @@ import {
     addBlock,
     deleteBlock,
     getBlock,
-    getBlockById,
     getBlockMap,
+    getBlocksByIds,
     getTemplates,
     updateBlock,
     updateBlockColumn,
@@ -235,12 +242,27 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
     //load block from database to local state
     const initMap = async (canvas_id: string) => {
-        const data = await getBlockMap(canvas_id)
-        if (!data?.length) {
+        const columns = await fetchColumns(canvas_id)
+        if (!columns) {
             setCanvasStatus('error')
             return
         }
-        if (data) {
+        setColumns(columns)
+        setCanvasStatus('ready')
+    }
+
+    // Undefined if anything failed to load, so a block never silently goes missing.
+    const fetchColumns = async (
+        canvas_id: string
+    ): Promise<ItemMap | undefined> => {
+        const data = await getBlockMap(canvas_id)
+        const savedBlocks = data?.length
+            ? await getBlocksByIds(data.flatMap((column) => column.blocks))
+            : undefined
+        if (data?.length && savedBlocks) {
+            const blocksById = new Map<string, Block>(
+                savedBlocks.map((block) => [block.id, block])
+            )
             // list1: first column
             // list2: second column
             const lists: blockColumn[] = data
@@ -255,16 +277,11 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                 [column2.id]: [],
             }
 
-            const fetchBlocks = async (
-                blockIds: string[],
-                columnId: string
-            ) => {
-                const blocks = await Promise.all(
-                    blockIds.map(async (block_id) => {
-                        const data: Block = await getBlockById(block_id)
-                        if (data) {
-                            const block: Block = data
-
+            const createItems = (blockIds: string[], columnId: string) => {
+                columns[columnId] = blockIds
+                    .map((block_id) => {
+                        const block = blocksById.get(block_id)
+                        if (block) {
                             switch (block.template_name) {
                                 case 'Info': {
                                     const content: ProfileCardProps =
@@ -544,19 +561,33 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                         }
                         return null
                     })
-                )
-                columns[columnId] = blocks.filter((block) => block !== null)
+                    .filter((block) => block !== null)
             }
 
-            await Promise.all([
-                fetchBlocks(column1.blocks, column1.id),
-                fetchBlocks(column2.blocks, column2.id),
-            ])
-            console.log(columns)
-            setColumns(columns)
-            setCanvasStatus('ready')
+            createItems(column1.blocks, column1.id)
+            createItems(column2.blocks, column2.id)
+            return columns
         }
     }
+
+    const { startLocalChange, endLocalChange } = useCanvasSync(
+        canvas_id,
+        async () => {
+            const latest = await fetchColumns(canvas_id)
+            const sheet = sheetRef.current
+            if (!latest || !sheet) return
+            return () =>
+                animateBlockChanges(
+                    sheet,
+                    getMovedBlocks(columnsRef.current, latest),
+                    () =>
+                        flushSync(() => {
+                            setColumns(latest)
+                            setCanvasStatus('ready')
+                        })
+                )
+        }
+    )
 
     // todo add on click functions to each block
     const showTemplates = async () => {
@@ -901,6 +932,8 @@ export default function App({ canvas_id }: { canvas_id: string }) {
         }
         addingBlockRef.current = true
         setIsAddingBlock(true)
+        startLocalChange()
+        let saved = false
         const toastId = toast.loading('Adding block…')
         try {
             const newBlockId = await addBlock(
@@ -915,6 +948,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
             if (!newBlockId) {
                 throw new Error('Block was not saved')
             }
+            saved = true
             await initMap(canvas_id)
             toast.success('Block added', { id: toastId })
             revealBlock(newBlockId)
@@ -926,6 +960,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
         } finally {
             addingBlockRef.current = false
             setIsAddingBlock(false)
+            endLocalChange({ saved })
         }
     }
 
@@ -933,6 +968,7 @@ export default function App({ canvas_id }: { canvas_id: string }) {
         const { source, destination } = result
 
         if (!destination) {
+            endLocalChange({ saved: false })
             return
         }
 
@@ -970,10 +1006,14 @@ export default function App({ canvas_id }: { canvas_id: string }) {
         console.log(idList1)
         console.log(idList2)
 
-        await Promise.all([
-            updateBlockColumn(canvas_id, 0, idList1),
-            updateBlockColumn(canvas_id, 1, idList2),
-        ])
+        try {
+            await Promise.all([
+                updateBlockColumn(canvas_id, 0, idList1),
+                updateBlockColumn(canvas_id, 1, idList2),
+            ])
+        } finally {
+            endLocalChange({ saved: true })
+        }
     }
 
     const deleteBlockState = async (
@@ -981,8 +1021,13 @@ export default function App({ canvas_id }: { canvas_id: string }) {
         block_id: string,
         column_number: number
     ) => {
-        deleteBlock(canvas_id, block_id, column_number)
-        await initMap(canvas_id)
+        startLocalChange()
+        try {
+            await deleteBlock(canvas_id, block_id, column_number)
+            await initMap(canvas_id)
+        } finally {
+            endLocalChange({ saved: true })
+        }
     }
 
     const canvasFailed = canvasStatus === 'error' || error !== null
@@ -1032,10 +1077,15 @@ export default function App({ canvas_id }: { canvas_id: string }) {
 
                             console.log(formObject)
 
-                            if (user?.id) {
-                                await updateBlock(blockId, formObject)
+                            startLocalChange()
+                            try {
+                                if (user?.id) {
+                                    await updateBlock(blockId, formObject)
+                                }
+                                await initMap(canvas_id)
+                            } finally {
+                                endLocalChange({ saved: true })
                             }
-                            await initMap(canvas_id)
                         }}
                     >
                         {selectedFields.map((field) => {
@@ -1129,7 +1179,13 @@ export default function App({ canvas_id }: { canvas_id: string }) {
                     ref={sheetRef}
                     className='canvas-sheet relative mx-auto mb-4 mt-7 min-h-[var(--canvas-page-height)] bg-paper shadow-md ring-1 ring-border print:my-0 print:min-h-0 print:shadow-none print:ring-0'
                 >
-                    <DragDropContext onDragEnd={onDragEnd}>
+                    <DragDropContext
+                        onBeforeCapture={() =>
+                            finishBlockAnimations(sheetRef.current)
+                        }
+                        onBeforeDragStart={startLocalChange}
+                        onDragEnd={onDragEnd}
+                    >
                         {Object.keys(columns).length != 0 ? (
                             <div className='canvas-columns'>
                                 {ordered.map((key: string) => (
